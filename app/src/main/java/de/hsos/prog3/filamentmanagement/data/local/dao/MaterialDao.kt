@@ -1,17 +1,17 @@
 package de.hsos.prog3.filamentmanagement.data.local.dao
 
-import androidx.room.*
-import de.hsos.prog3.filamentmanagement.data.local.entity.MaterialEntity
-import java.util.UUID
+import androidx.lifecycle.LiveData
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 
 @Dao
 interface MaterialDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(material: MaterialEntity)
+    suspend fun insertMaterial(material: Material)
 
-    @Query("SELECT * FROM materials WHERE id = :id")
-    suspend fun getById(id: Int): MaterialEntity?
-
-    @Query("SELECT * FROM materials")
-    suspend fun getAll(): List<MaterialEntity>
+    @Query("SELECT * FROM material_table ORDER BY type ASC")
+    fun getAllMaterials(): LiveData<List<Material>>
 }

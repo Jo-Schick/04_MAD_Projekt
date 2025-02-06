@@ -6,13 +6,13 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 
-import de.hsos.prog3.filamentmanagement.data.local.entity.UserEntity
+import de.hsos.prog3.filamentmanagement.data.local.entity.User
 
 @Dao
 interface UserDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun addUser(user: UserEntity)
+    suspend fun insertUser(user: User)
 
-    @Query("SELECT * FROM users ORDER BY id ASC")
-    fun readAllData(): LiveData<List<UserEntity>>
+    @Query("SELECT * FROM user_table ORDER BY id ASC")
+    fun getAllUsers(): LiveData<List<User>>
 }

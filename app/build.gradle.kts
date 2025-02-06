@@ -41,9 +41,20 @@ android {
 }
 
 dependencies {
+
+    implementation(libs.ui)
+    implementation(libs.material3)
+    implementation(libs.androidx.material)
+    implementation(libs.ui.tooling.preview)
+    implementation(libs.androidx.navigation.compose)
+    debugImplementation(libs.ui.tooling)
+
+
+
     implementation(libs.androidx.room.runtime.v252)
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.runtime.livedata)
 
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

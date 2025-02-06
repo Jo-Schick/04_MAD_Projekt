@@ -2,14 +2,14 @@ package de.hsos.prog3.filamentmanagement.data.repository
 
 import androidx.lifecycle.LiveData
 import de.hsos.prog3.filamentmanagement.data.local.dao.UserDao
-import de.hsos.prog3.filamentmanagement.data.local.entity.UserEntity
+import de.hsos.prog3.filamentmanagement.data.local.entity.User
 
 class UserRepository(private val userDao: UserDao) {
 
-    val readAllData: LiveData<List<UserEntity>> = userDao.readAllData()
+    val readAllData: LiveData<List<User>> = userDao.getAllUsers()
 
-    suspend fun addUser(user: UserEntity) {
-        userDao.addUser(user)
+    suspend fun addUser(user: User) {
+        userDao.insertUser(user)
     }
 
 }

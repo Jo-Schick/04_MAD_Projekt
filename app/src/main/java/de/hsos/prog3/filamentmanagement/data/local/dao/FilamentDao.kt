@@ -1,21 +1,18 @@
 package de.hsos.prog3.filamentmanagement.data.local.dao
 
+import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import de.hsos.prog3.filamentmanagement.data.local.entity.FilamentEntity
-import kotlinx.coroutines.flow.Flow
+import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 
 @Dao
 interface FilamentDao {
 
-    @Query("SELECT * FROM filaments")
-    fun getAllFilaments(): Flow<List<FilamentEntity>>
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertFilament(filament: Filament)
 
-    @Query("SELECT * FROM filaments")
-    suspend fun getAllFilamentsOnce(): List<FilamentEntity>
-
-    @Insert(onConflict = OnConflictStrategy.IGNORE)
-    suspend fun insertAll(filaments: List<FilamentEntity>)
+    @Query("SELECT * FROM filament_table ORDER BY manufacturerId ASC")
+    fun getAllFilaments(): LiveData<List<Filament>>
 }

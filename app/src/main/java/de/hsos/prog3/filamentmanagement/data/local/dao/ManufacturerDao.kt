@@ -1,16 +1,17 @@
 package de.hsos.prog3.filamentmanagement.data.local.dao
 
-import androidx.room.*
-import de.hsos.prog3.filamentmanagement.data.local.entity.ManufacturerEntity
+import androidx.lifecycle.LiveData
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.Query
+import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 
 @Dao
 interface ManufacturerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(manufacturer: ManufacturerEntity)
+    suspend fun insertManufacturer(manufacturer: Manufacturer)
 
-    @Query("SELECT * FROM manufacturers WHERE id = :id")
-    suspend fun getById(id: Int): ManufacturerEntity?
-
-    @Query("SELECT * FROM manufacturers")
-    suspend fun getAll(): List<ManufacturerEntity>
+    @Query("SELECT * FROM manufacturer_table ORDER BY name ASC")
+    fun getAllManufacturers(): LiveData<List<Manufacturer>>
 }
