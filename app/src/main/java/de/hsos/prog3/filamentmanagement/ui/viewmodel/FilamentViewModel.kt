@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
 import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.repository.FilamentRepository

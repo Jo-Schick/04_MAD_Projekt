@@ -242,7 +242,7 @@ fun VerticalStockBar(
 fun FloatingButtonScreen(navController: NavHostController) {
     Box(modifier = Modifier.fillMaxSize()) {
         FloatingActionButton(
-            onClick = { navController.navigate("new_screen") },
+            onClick = { navController.navigate("addFilament") },
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)

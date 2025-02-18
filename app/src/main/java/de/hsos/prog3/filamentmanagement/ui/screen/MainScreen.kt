@@ -103,6 +103,7 @@ fun NavigationGraph(navController: NavHostController) {
         composable("Material") { MaterialScreen() }
         composable("Roll") { RollScreen() }
         composable("User") { UserScreen() }
+        composable("addFilament") { AddFilamentScreen() }
     }
 }
 

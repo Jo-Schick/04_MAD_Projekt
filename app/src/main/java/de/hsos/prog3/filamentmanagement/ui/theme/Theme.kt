@@ -1,9 +1,13 @@
 package de.hsos.prog3.filamentmanagement.ui.theme
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
 /*
 private val DarkColorScheme = darkColorScheme(
@@ -55,7 +59,7 @@ fun FilamentManagementTheme(
  */
 
 val BlackBackground = Color(0xFF000000)
-val DarkGrayBackground = Color(0xFF121212)
+val DarkGrayBackground = Color(0xFF2C2C2C)
 val PrimaryColor = Color(0xFFEF4267)
 val SecondaryColor = Color(0xFF79C8A1)
 val AccentColor = Color(0xFFFFC107)

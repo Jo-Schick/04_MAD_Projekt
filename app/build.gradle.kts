@@ -49,7 +49,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     debugImplementation(libs.ui.tooling)
 
-
+    implementation(libs.colorpicker.compose)
 
     implementation(libs.androidx.room.runtime.v252)
     ksp(libs.androidx.room.compiler)
