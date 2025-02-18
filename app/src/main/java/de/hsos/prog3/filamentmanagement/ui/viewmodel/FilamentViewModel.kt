@@ -31,9 +31,9 @@ class FilamentViewModel(application: Application) : AndroidViewModel(application
         return repository.getFilamentById(id)
     }
 
-    fun updateOrderLink(rollId: Int, link: String) {
+    fun updateOrderLink(id: Int, link: String) {
         viewModelScope.launch {
-            repository.updateOrderLink(rollId, link)
+            repository.updateOrderLink(id, link)
         }
     }
 }

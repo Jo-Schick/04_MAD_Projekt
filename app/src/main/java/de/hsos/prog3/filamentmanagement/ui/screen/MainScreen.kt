@@ -136,9 +136,9 @@ suspend fun insertDummyData(db: AppDatabase) {
         materialDao.insertMaterial(Material(2, "PETG", density = 1.27, extrusionTemp = 230, bedTemp = 80, notes = "Keine Infos"))
         materialDao.insertMaterial(Material(3, "ABS", density = 1.04, extrusionTemp = 250, bedTemp = 100, notes = "Keine Infos"))
 
-        filamentDao.insertFilament(Filament(1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99, ""))
-        filamentDao.insertFilament(Filament(2, 2, 2, "Transparent Blue", "#49A3E5", 1.75, 29.99, ""))
-        filamentDao.insertFilament(Filament(3, 3, 3, "Neon Orange", "#C98D2E", 2.85, 34.99, ""))
+        filamentDao.insertFilament(Filament(1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
+        filamentDao.insertFilament(Filament(2, 2, 2, "Transparent Blue", "#49A3E5", 1.75, 29.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
+        filamentDao.insertFilament(Filament(3, 3, 3, "Neon Orange", "#C98D2E", 2.85, 34.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
 
         rollDao.insertRoll(Roll(1, 1, 2000.0,1000.0, 100.0))
         rollDao.insertRoll(Roll(2, 2, 2500.0,1500.0, 150.0))

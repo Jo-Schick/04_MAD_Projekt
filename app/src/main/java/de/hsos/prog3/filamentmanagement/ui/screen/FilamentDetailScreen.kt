@@ -1,10 +1,7 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,7 +11,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,10 +27,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -62,6 +64,8 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         return
     }
 
+    val filamentViewModel: FilamentViewModel = viewModel()
+
     val rollViewModel: RollViewModel = viewModel()
     val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
 
@@ -85,6 +89,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(8.dp)
         ) {
             Text(
@@ -138,13 +143,26 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
             )
             Spacer(modifier = Modifier.height(15.dp))
             UpdateValueScreen(roll, rollViewModel)
-            Spacer(modifier = Modifier.height(15.dp))
+            Spacer(modifier = Modifier.height(25.dp))
             Text(
                 text = "Link",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            ClickableLinkText(filament.orderLink)
+            Text(
+                buildAnnotatedString {
+                    withLink(
+                        LinkAnnotation.Url(
+                            filament.orderLink,
+                            TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
+                        )
+                    ) {
+                        append(filament.orderLink)
+                    }
+                }
+            )
+            Spacer(modifier = Modifier.height(15.dp))
+            UpdateLinkScreen(filament, filamentViewModel)
         }
     }
 }
@@ -154,7 +172,6 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
     var text by remember { mutableStateOf("") }
 
     Row(
-        modifier = Modifier.fillMaxSize(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
@@ -197,18 +214,39 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
 }
 
 @Composable
-fun ClickableLinkText(orderLink: String) {
-    val context = LocalContext.current
+fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
+    var text by remember { mutableStateOf("") }
 
-    Text(
-        text = orderLink,
-        style = MaterialTheme.typography.bodyLarge.copy(
-            color = MaterialTheme.colorScheme.primary,
-            textDecoration = TextDecoration.Underline
-        ),
-        modifier = Modifier.clickable {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(orderLink))
-            context.startActivity(intent)
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        TextField(
+            value = text,
+            onValueChange = { text = it },
+            label = {
+                Text(
+                    text = "Link aktualisieren",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
+            modifier = Modifier.weight(1f)
+        )
+
+        Spacer(modifier = Modifier.width(12.dp))
+        //Spacer(modifier = Modifier.weight(1f))
+
+        Button(
+            onClick = {
+                if (text.isNotEmpty() && filament != null) {
+                    filament.id.let { filamentViewModel.updateOrderLink(it, text) }
+                }
+            }
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.check_button),
+                contentDescription = "Add",
+            )
         }
-    )
+    }
 }
