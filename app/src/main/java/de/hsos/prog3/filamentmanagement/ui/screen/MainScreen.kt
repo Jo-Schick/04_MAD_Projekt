@@ -34,7 +34,6 @@ import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
-import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.data.local.entity.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -104,6 +103,7 @@ fun NavigationGraph(navController: NavHostController) {
         composable("Material") { MaterialScreen() }
         composable("Roll") { RollScreen() }
         composable("User") { UserScreen() }
+        composable("addFilament") { AddFilamentScreen() }
         composable("FilamentDetail/{filamentId}") { backStackEntry ->
             val filamentId = backStackEntry.arguments?.getString("filamentId") ?: "Unknown"
             FilamentDetailScreen(navController, filamentId)

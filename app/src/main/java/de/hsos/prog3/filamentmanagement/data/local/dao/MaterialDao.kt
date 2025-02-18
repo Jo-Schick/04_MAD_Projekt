@@ -10,12 +10,15 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 @Dao
 interface MaterialDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertMaterial(material: Material)
+    suspend fun insertMaterial(material: Material): Long
 
     @Query("SELECT * FROM material_table ORDER BY type ASC")
     fun getAllMaterials(): LiveData<List<Material>>
 
     @Query("SELECT * FROM material_table WHERE id = :id")
     fun getMaterial(id: Int): LiveData<Material>
+
+    @Query("SELECT * FROM material_table WHERE type = :type LIMIT 1")
+    suspend fun getMaterialByType(type: String): Material?
 
 }

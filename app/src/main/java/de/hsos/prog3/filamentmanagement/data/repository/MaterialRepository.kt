@@ -14,4 +14,8 @@ class MaterialRepository(private val materialDao: MaterialDao) {
     fun getMaterial(id: Int): LiveData<Material> {
         return materialDao.getMaterial(id)
     }
+
+    suspend fun getMaterialByType(type: String): Material? {
+        return materialDao.getMaterialByType(type)
+    }
 }
