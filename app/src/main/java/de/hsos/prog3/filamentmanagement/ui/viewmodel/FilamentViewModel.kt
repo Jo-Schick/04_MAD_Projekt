@@ -26,4 +26,8 @@ class FilamentViewModel(application: Application) : AndroidViewModel(application
             repository.addFilament(filament)
         }
     }
+
+    fun getFilamentById(id: Int): LiveData<Filament> {
+        return repository.getFilamentById(id)
+    }
 }

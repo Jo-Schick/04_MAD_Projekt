@@ -15,4 +15,7 @@ interface FilamentDao {
 
     @Query("SELECT * FROM filament_table ORDER BY manufacturerId ASC")
     fun getAllFilaments(): LiveData<List<Filament>>
+
+    @Query("SELECT * FROM filament_table WHERE id = :id")
+    fun getFilamentById(id: Int): LiveData<Filament>
 }

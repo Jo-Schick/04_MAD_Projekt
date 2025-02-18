@@ -26,4 +26,14 @@ class RollViewModel(application: Application) : AndroidViewModel(application) {
             repository.addRoll(roll)
         }
     }
+
+    fun updateWeightRemaining(rollId: Int, newWeightRemaining: Double) {
+        viewModelScope.launch {
+            repository.updateWeightRemaining(rollId, newWeightRemaining)
+        }
+    }
+
+    fun getRollByFilamentId(id: Int): LiveData<Roll> {
+        return repository.getRollByFilamentId(id)
+    }
 }

@@ -10,4 +10,12 @@ class RollRepository(private val rollDao: RollDao) {
     suspend fun addRoll(roll: Roll) {
         rollDao.insertRoll(roll)
     }
+
+    suspend fun updateWeightRemaining(rollId: Int, newWeightRemaining: Double) {
+        rollDao.updateWeightRemaining(rollId, newWeightRemaining)
+    }
+
+    fun getRollByFilamentId(id: Int): LiveData<Roll> {
+        return rollDao.getRollByFilamentId(id)
+    }
 }

@@ -39,15 +39,18 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.ui.theme.FrameColor
+import de.hsos.prog3.filamentmanagement.ui.theme.SecondaryColor
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.RollViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -92,7 +95,7 @@ fun FilamentGridScreen(navController: NavHostController, filamentViewModel: Fila
             verticalArrangement = Arrangement.spacedBy(30.dp)
         ) {
             items(filaments) { filament ->
-                FilamentCard(filament)
+                FilamentCard(navController, filament)
             }
         }
     }
@@ -101,7 +104,10 @@ fun FilamentGridScreen(navController: NavHostController, filamentViewModel: Fila
 }
 
 @Composable
-fun FilamentCard(filament: Filament) {
+fun FilamentCard(navController: NavHostController, filament: Filament) {
+    val rollViewModel: RollViewModel = viewModel()
+    val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
+
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
     val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)
         .observeAsState(initial = null)
@@ -110,7 +116,11 @@ fun FilamentCard(filament: Filament) {
     val material by materialViewModel.getMaterial(filament.materialId)
         .observeAsState(initial = null)
 
+    val weightRemaining = (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
+
+
     OutlinedCard(
+        onClick = { navController.navigate("FilamentDetail/${filament.id}") },
         modifier = Modifier
             .fillMaxWidth()
             .border(width = 3.dp, color = FrameColor, shape = RoundedCornerShape(6.dp)),
@@ -146,9 +156,9 @@ fun FilamentCard(filament: Filament) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Spacer(modifier = Modifier.weight(1f))
-                FilamentIcon(Color(android.graphics.Color.parseColor(filament.colorHex)))
+                FilamentIcon(Color(android.graphics.Color.parseColor(filament.colorHex)), 100.dp)
                 Spacer(modifier = Modifier.weight(1f))
-                VerticalStockBar(stockPercentage = 0.5f)
+                VerticalStockBar(weightRemaining, barWidth = 20.dp, barHeight = 100.dp)
                 Spacer(modifier = Modifier.weight(1f))
             }
         }
@@ -156,7 +166,7 @@ fun FilamentCard(filament: Filament) {
 }
 
 @Composable
-fun FilamentIcon(filamentColor: Color) {
+fun FilamentIcon(filamentColor: Color, size: Dp) {
     val vector = rememberVectorPainter(
         ImageVector.Builder(
             name = "filament",
@@ -206,7 +216,7 @@ fun FilamentIcon(filamentColor: Color) {
     Image(
         painter = vector,
         contentDescription = "Filament Icon",
-        modifier = Modifier.size(100.dp)
+        modifier = Modifier.size(size)
     )
 }
 
@@ -214,24 +224,25 @@ fun FilamentIcon(filamentColor: Color) {
 fun VerticalStockBar(
     stockPercentage: Float,
     modifier: Modifier = Modifier,
-    barWidth: Int = 12
+    barWidth: Dp = 20.dp,
+    barHeight: Dp = 100.dp
 ) {
     Box(
         modifier = modifier
-            .width(barWidth.dp)
-            .height(100.dp)
+            .width(barWidth)
+            .height(barHeight)
             .background(MaterialTheme.colorScheme.background)
             .border(width = 2.dp, color = FrameColor, shape = RoundedCornerShape(3.dp))
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val barHeight = size.height * stockPercentage
+            val barTrueHeight = size.height * stockPercentage
             drawRoundRect(
-                color = Color.Green,
-                size = Size(size.width, barHeight),
-                cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx()),
+                color = SecondaryColor,
+                size = Size(size.width, barTrueHeight),
+                cornerRadius = CornerRadius(4.dp.toPx(), 4.dp.toPx()),
                 topLeft = androidx.compose.ui.geometry.Offset(
                     0f,
-                    size.height - barHeight
+                    size.height - barTrueHeight
                 )
             )
         }

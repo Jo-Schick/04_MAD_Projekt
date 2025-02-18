@@ -14,5 +14,4 @@ class ManufacturerRepository(private val manufacturerDao: ManufacturerDao) {
     fun getManufacturerById(int: Int): LiveData<Manufacturer> {
         return manufacturerDao.getManufacturerById(int)
     }
-
 }

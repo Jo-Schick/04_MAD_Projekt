@@ -1,0 +1,168 @@
+package de.hsos.prog3.filamentmanagement.ui.screen
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
+import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.RollViewModel
+
+@Composable
+fun FilamentDetailScreen(
+    navController: NavHostController,
+    filamentId: String,
+    filamentViewModel: FilamentViewModel = viewModel()
+) {
+    val filamentIdInt: Int = filamentId.toInt()
+    val filament by filamentViewModel.getFilamentById(filamentIdInt).observeAsState(initial = null)
+
+    FilamentDetail(navController, filament)
+}
+
+@Composable
+fun FilamentDetail(navController: NavHostController, filament: Filament?) {
+    if (filament == null) {
+        Text("Filament nicht gefunden")
+        return
+    }
+
+    val rollViewModel: RollViewModel = viewModel()
+    val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
+
+    val manufacturerViewModel: ManufacturerViewModel = viewModel()
+    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)
+        .observeAsState(initial = null)
+
+    val materialViewModel: MaterialViewModel = viewModel()
+    val material by materialViewModel.getMaterial(filament.materialId)
+        .observeAsState(initial = null)
+
+    val weightRemaining = (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(45.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(8.dp)
+        ) {
+            Text(
+                text = manufacturer?.name ?: "Unknown Manufacturer",
+                style = MaterialTheme.typography.displayLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Spacer(modifier = Modifier.height(5.dp))
+            Text(
+                text = "${material?.type ?: "Unknown"} - ${filament.diameter} mm",
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Text(
+                text = filament.color,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Spacer(modifier = Modifier.height(34.dp))
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Spacer(modifier = Modifier.weight(1f))
+                FilamentIcon(Color(android.graphics.Color.parseColor(filament.colorHex)), 200.dp)
+                Spacer(modifier = Modifier.weight(1f))
+                VerticalStockBar(weightRemaining, barWidth = 30.dp, barHeight = 200.dp)
+                Spacer(modifier = Modifier.weight(1f))
+            }
+            Spacer(modifier = Modifier.height(34.dp))
+            Text(
+                text = "Originalgewicht",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Text(
+                text = "${roll?.weightOriginal}g",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Spacer(modifier = Modifier.height(15.dp))
+            Text(
+                text = "Restgewicht",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Text(
+                text = "${roll?.weightRemaining}g",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            Spacer(modifier = Modifier.height(34.dp))
+            UpdateValueScreen(roll, rollViewModel)
+        }
+    }
+}
+
+@Composable
+fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
+    var text by remember { mutableStateOf("") }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        TextField(
+            value = text,
+            onValueChange = { text = it },
+            label = { Text("Gib einen neuen Wert ein") },
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                if (text.isNotEmpty() && roll != null) {
+                    val newWeightRemaining = text.toDoubleOrNull()
+                    if (newWeightRemaining != null) {
+                        roll.id.let { rollViewModel.updateWeightRemaining(it, newWeightRemaining) }
+                    } else {
+                    }
+                }
+            }
+        ) {
+            Text("Wert aktualisieren")
+        }
+    }
+}
