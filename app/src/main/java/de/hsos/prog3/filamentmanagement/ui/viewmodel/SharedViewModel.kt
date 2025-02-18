@@ -50,9 +50,9 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
 
                 filamentDao.insertFilament(filament)
 
-                _saveState.postValue(true) // Erfolg
+                _saveState.postValue(true)
             } catch (e: Exception) {
-                _saveState.postValue(false) // Fehler
+                _saveState.postValue(false)
             }
         }
     }

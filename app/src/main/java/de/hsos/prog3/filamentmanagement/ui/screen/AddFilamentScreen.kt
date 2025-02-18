@@ -5,15 +5,18 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -66,6 +69,9 @@ fun AddFilamentScreen() {
     // Rollengröße
     val rollSizes = listOf("500g", "750g", "1000g")
     var selectedRollSize by remember { mutableStateOf(rollSizes[0]) }
+
+    // Bestelllink
+    var orderLink by remember { mutableStateOf("") }
 
     LaunchedEffect(manufacturers, materials) {
         if (manufacturers.isNotEmpty() && selectedManufacturer == null) {
@@ -162,6 +168,30 @@ fun AddFilamentScreen() {
                 }
             }
 
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color(0xFF232323))
+                    .padding(15.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text("Link")
+                TextField(
+                    value = orderLink,
+                    onValueChange = { orderLink = it },
+                    label = {
+                        Text(
+                            text = "Bestelllink",
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                )
+            }
+
             Button(
                 onClick = {
                     val material = if (isNewMaterial) {
@@ -180,7 +210,8 @@ fun AddFilamentScreen() {
                         materialType = selectedMaterial,
                         colorHex = selectedColor.toHex(),
                         isNewMaterial = isNewMaterial,
-                        newMaterial = material
+                        newMaterial = material,
+                        orderLink = orderLink
                     )
                 }
             ) {

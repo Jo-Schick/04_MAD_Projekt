@@ -1,7 +1,10 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,8 +28,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -131,8 +136,15 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(15.dp))
             UpdateValueScreen(roll, rollViewModel)
+            Spacer(modifier = Modifier.height(15.dp))
+            Text(
+                text = "Link",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+            ClickableLinkText(filament.orderLink)
         }
     }
 }
@@ -182,4 +194,21 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
             )
         }
     }
+}
+
+@Composable
+fun ClickableLinkText(orderLink: String) {
+    val context = LocalContext.current
+
+    Text(
+        text = orderLink,
+        style = MaterialTheme.typography.bodyLarge.copy(
+            color = MaterialTheme.colorScheme.primary,
+            textDecoration = TextDecoration.Underline
+        ),
+        modifier = Modifier.clickable {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(orderLink))
+            context.startActivity(intent)
+        }
+    )
 }
