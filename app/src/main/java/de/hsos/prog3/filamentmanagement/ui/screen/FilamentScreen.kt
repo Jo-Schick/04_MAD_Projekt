@@ -109,12 +109,10 @@ fun FilamentCard(navController: NavHostController, filament: Filament) {
     val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
 
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
-    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)
-        .observeAsState(initial = null)
+    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId).observeAsState()
 
     val materialViewModel: MaterialViewModel = viewModel()
-    val material by materialViewModel.getMaterial(filament.materialId)
-        .observeAsState(initial = null)
+    val material by materialViewModel.getMaterial(filament.materialId).observeAsState()
 
     val weightRemaining = (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
 

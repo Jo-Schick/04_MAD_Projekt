@@ -19,6 +19,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -34,7 +35,6 @@ import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
-import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.data.local.entity.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -79,7 +79,7 @@ fun BottomTabBar(navController: NavController) {
         TabItem("User", Icons.Default.Person)
     )
 
-    var selectedTab by remember { mutableStateOf(0) }
+    var selectedTab by remember { mutableIntStateOf(0) }
 
     NavigationBar {
         tabs.forEachIndexed { index, tab ->
@@ -102,13 +102,9 @@ fun NavigationGraph(navController: NavHostController) {
         composable("Filament") { FilamentGridScreen(navController) }
         composable("Manufacturer") { ManufacturerScreen() }
         composable("Material") { MaterialScreen() }
-        composable("Roll") { RollScreen() }
+        composable("Roll") { RollGridScreen(navController) }
         composable("User") { UserScreen() }
-        composable("addFilament") { AddFilamentScreen() }
-        composable("FilamentDetail/{filamentId}") { backStackEntry ->
-            val filamentId = backStackEntry.arguments?.getString("filamentId") ?: "Unknown"
-            FilamentDetailScreen(navController, filamentId)
-        }
+        composable("addFilament") { AddFilamentScreen(navController) }
     }
 }
 
@@ -120,7 +116,6 @@ suspend fun insertDummyData(db: AppDatabase) {
         val manufacturerDao = db.manufacturerDao()
         val materialDao = db.materialDao()
         val filamentDao = db.filamentDao()
-        val rollDao = db.rollDao()
 
         db.clearAllTables()
 
@@ -136,12 +131,8 @@ suspend fun insertDummyData(db: AppDatabase) {
         materialDao.insertMaterial(Material(2, "PETG", density = 1.27, extrusionTemp = 230, bedTemp = 80, notes = "Keine Infos"))
         materialDao.insertMaterial(Material(3, "ABS", density = 1.04, extrusionTemp = 250, bedTemp = 100, notes = "Keine Infos"))
 
-        filamentDao.insertFilament(Filament(1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99, ""))
-        filamentDao.insertFilament(Filament(2, 2, 2, "Transparent Blue", "#49A3E5", 1.75, 29.99, ""))
-        filamentDao.insertFilament(Filament(3, 3, 3, "Neon Orange", "#C98D2E", 2.85, 34.99, ""))
-
-        rollDao.insertRoll(Roll(1, 1, 2000.0,1000.0, 100.0))
-        rollDao.insertRoll(Roll(2, 2, 2500.0,1500.0, 150.0))
-        rollDao.insertRoll(Roll(3, 3, 1000.0,200.00, 200.0))
+        filamentDao.insertFilament(Filament(1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99))
+        filamentDao.insertFilament(Filament(2, 2, 2, "Transparent Blue", "#49A3E5", 1.75, 29.99))
+        filamentDao.insertFilament(Filament(3, 3, 3, "Neon Orange", "#C98D2E", 2.85, 34.99))
     }
 }
