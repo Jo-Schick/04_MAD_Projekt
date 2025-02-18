@@ -2,9 +2,11 @@ package de.hsos.prog3.filamentmanagement.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.github.skydoves.colorpicker.compose.*
@@ -27,7 +29,8 @@ fun ColorPicker(
         HsvColorPicker(
             modifier = Modifier
                 .height(200.dp)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(100.dp)),
             controller = controller,
             onColorChanged = { colorEnvelope ->
                 colorState = colorEnvelope.color
@@ -37,7 +40,7 @@ fun ColorPicker(
         Spacer(modifier = Modifier.height(8.dp))
 
         Text(
-            text = "HEX: #${colorState.toHex()}",
+            text = "HEX: ${colorState.toHex()}",
             style = MaterialTheme.typography.bodyMedium
         )
 

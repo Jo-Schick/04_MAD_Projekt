@@ -8,6 +8,7 @@ import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.repository.ManufacturerRepository
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
 class ManufacturerViewModel(application: Application) : AndroidViewModel(application) {
