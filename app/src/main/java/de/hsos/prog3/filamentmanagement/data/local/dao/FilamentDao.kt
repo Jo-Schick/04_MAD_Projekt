@@ -10,7 +10,7 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 @Dao
 interface FilamentDao {
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insertFilament(filament: Filament)
 
     @Query("SELECT * FROM filament_table ORDER BY manufacturerId ASC")

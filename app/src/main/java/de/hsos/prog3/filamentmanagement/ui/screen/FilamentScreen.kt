@@ -103,12 +103,10 @@ fun FilamentGridScreen(navController: NavHostController, filamentViewModel: Fila
 @Composable
 fun FilamentCard(filament: Filament) {
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
-    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)
-        .observeAsState(initial = null)
+    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId).observeAsState()
 
     val materialViewModel: MaterialViewModel = viewModel()
-    val material by materialViewModel.getMaterial(filament.materialId)
-        .observeAsState(initial = null)
+    val material by materialViewModel.getMaterial(filament.materialId).observeAsState()
 
     OutlinedCard(
         modifier = Modifier

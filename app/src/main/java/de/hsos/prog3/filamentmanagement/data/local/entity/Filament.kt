@@ -14,7 +14,7 @@ import androidx.room.PrimaryKey
     indices = [Index(value = ["manufacturerId"]), Index(value = ["materialId"])]
 )
 data class Filament(
-    @PrimaryKey(autoGenerate = true) val id: Int,
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val manufacturerId: Int,
     val materialId: Int,
     val color: String,

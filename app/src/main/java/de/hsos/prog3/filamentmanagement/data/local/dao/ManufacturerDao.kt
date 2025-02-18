@@ -1,20 +1,23 @@
 package de.hsos.prog3.filamentmanagement.data.local.dao
 
-import androidx.lifecycle.LiveData
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ManufacturerDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertManufacturer(manufacturer: Manufacturer)
+    fun insertManufacturer(manufacturer: Manufacturer): Long
 
     @Query("SELECT * FROM manufacturer_table ORDER BY name ASC")
-    fun getAllManufacturers(): LiveData<List<Manufacturer>>
+    fun getAllManufacturers(): Flow<List<Manufacturer>>
 
     @Query("SELECT * FROM manufacturer_table WHERE id = :id")
-    fun getManufacturerById(id: Int): LiveData<Manufacturer>
+    fun getManufacturerById(id: Int): Flow<Manufacturer>
+
+    @Query("SELECT * FROM manufacturer_table WHERE name = :name LIMIT 1")
+    fun getManufacturerByName(name: String): Flow<Manufacturer>
 }
