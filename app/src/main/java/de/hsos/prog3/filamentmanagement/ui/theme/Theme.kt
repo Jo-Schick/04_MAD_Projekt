@@ -56,9 +56,10 @@ fun FilamentManagementTheme(
 
 val BlackBackground = Color(0xFF000000)
 val DarkGrayBackground = Color(0xFF121212)
-val PrimaryColor = Color(0xFFBB86FC)
-val SecondaryColor = Color(0xFF03DAC6)
+val PrimaryColor = Color(0xFFEF4267)
+val SecondaryColor = Color(0xFF79C8A1)
 val AccentColor = Color(0xFFFFC107)
+val FrameColor = Color(0xFF3F3F3F)
 
 @Composable
 fun FilamentManagementTheme(content: @Composable () -> Unit) {

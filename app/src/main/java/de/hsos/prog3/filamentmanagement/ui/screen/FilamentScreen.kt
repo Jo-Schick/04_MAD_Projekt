@@ -1,9 +1,12 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -19,6 +22,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
@@ -27,6 +31,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -35,16 +41,17 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
-import de.hsos.prog3.filamentmanagement.ui.theme.DarkGrayBackground
+import de.hsos.prog3.filamentmanagement.ui.theme.FrameColor
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun FilamentGridScreen(filamentViewModel: FilamentViewModel = viewModel()) {
+fun FilamentGridScreen(navController: NavHostController, filamentViewModel: FilamentViewModel = viewModel()) {
     val filaments by filamentViewModel.allFilaments.observeAsState(emptyList())
 
     Column(
@@ -89,6 +96,8 @@ fun FilamentGridScreen(filamentViewModel: FilamentViewModel = viewModel()) {
             }
         }
     }
+
+    FloatingButtonScreen(navController)
 }
 
 @Composable
@@ -104,8 +113,8 @@ fun FilamentCard(filament: Filament) {
     OutlinedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .border(width = 3.dp, color = Color.DarkGray, shape = RoundedCornerShape(6.dp)),
-        colors = CardDefaults.cardColors(containerColor = DarkGrayBackground)
+            .border(width = 3.dp, color = FrameColor, shape = RoundedCornerShape(6.dp)),
+        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background)
     ) {
         Column(
             modifier = Modifier
@@ -132,8 +141,15 @@ fun FilamentCard(filament: Filament) {
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.height(12.dp))
-            Row() {
+            Row(
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Spacer(modifier = Modifier.weight(1f))
                 FilamentIcon(Color(android.graphics.Color.parseColor(filament.colorHex)))
+                Spacer(modifier = Modifier.weight(1f))
+                VerticalStockBar(stockPercentage = 0.5f)
+                Spacer(modifier = Modifier.weight(1f))
             }
         }
     }
@@ -192,4 +208,49 @@ fun FilamentIcon(filamentColor: Color) {
         contentDescription = "Filament Icon",
         modifier = Modifier.size(100.dp)
     )
+}
+
+@Composable
+fun VerticalStockBar(
+    stockPercentage: Float,
+    modifier: Modifier = Modifier,
+    barWidth: Int = 12
+) {
+    Box(
+        modifier = modifier
+            .width(barWidth.dp)
+            .height(100.dp)
+            .background(MaterialTheme.colorScheme.background)
+            .border(width = 2.dp, color = FrameColor, shape = RoundedCornerShape(3.dp))
+    ) {
+        Canvas(modifier = Modifier.fillMaxSize()) {
+            val barHeight = size.height * stockPercentage
+            drawRoundRect(
+                color = Color.Green,
+                size = Size(size.width, barHeight),
+                cornerRadius = CornerRadius(10.dp.toPx(), 10.dp.toPx()),
+                topLeft = androidx.compose.ui.geometry.Offset(
+                    0f,
+                    size.height - barHeight
+                )
+            )
+        }
+    }
+}
+
+@Composable
+fun FloatingButtonScreen(navController: NavHostController) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        FloatingActionButton(
+            onClick = { navController.navigate("new_screen") },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(16.dp)
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.add_button),
+                contentDescription = "Add",
+            )
+        }
+    }
 }

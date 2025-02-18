@@ -98,7 +98,7 @@ fun BottomTabBar(navController: NavController) {
 @Composable
 fun NavigationGraph(navController: NavHostController) {
     NavHost(navController = navController, startDestination = "Filament") {
-        composable("Filament") { FilamentGridScreen() }
+        composable("Filament") { FilamentGridScreen(navController) }
         composable("Manufacturer") { ManufacturerScreen() }
         composable("Material") { MaterialScreen() }
         composable("Roll") { RollScreen() }

@@ -29,7 +29,6 @@ fun SplashScreen(navController: NavController) {
         }
     }
 
-    val innerPadding =
     Box(
         modifier = Modifier
             .fillMaxSize()
