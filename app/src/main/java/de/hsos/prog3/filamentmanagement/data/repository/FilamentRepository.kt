@@ -14,4 +14,8 @@ class FilamentRepository(private val filamentDao: FilamentDao) {
     fun getFilamentById(int: Int): LiveData<Filament> {
         return filamentDao.getFilamentById(int)
     }
+
+    suspend fun updateOrderLink(rollId: Int, link: String) {
+        filamentDao.updateOrderLink(rollId, link)
+    }
 }

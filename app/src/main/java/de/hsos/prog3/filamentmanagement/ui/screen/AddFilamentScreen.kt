@@ -1,6 +1,5 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
-import de.hsos.prog3.filamentmanagement.ui.components.DropdownSelector
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,8 +32,9 @@ import androidx.compose.ui.unit.dp
 import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
-import de.hsos.prog3.filamentmanagement.ui.viewmodel.SharedViewModel
 import de.hsos.prog3.filamentmanagement.ui.components.ColorPicker
+import de.hsos.prog3.filamentmanagement.ui.components.DropdownSelector
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.SharedViewModel
 import de.hsos.prog3.filamentmanagement.utils.toHex
 
 @OptIn(ExperimentalMaterial3Api::class)

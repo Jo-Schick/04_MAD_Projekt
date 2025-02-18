@@ -20,5 +20,6 @@ data class Filament(
     val color: String,
     val colorHex: String,
     val diameter: Double,
-    val pricePerKilo: Double?
+    val pricePerKilo: Double?,
+    val orderLink: String
 )

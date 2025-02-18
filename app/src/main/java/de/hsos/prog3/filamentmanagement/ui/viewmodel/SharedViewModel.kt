@@ -23,7 +23,8 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
         materialType: String?,
         colorHex: String,
         isNewMaterial: Boolean,
-        newMaterial: Material?
+        newMaterial: Material?,
+        orderLink: String
     ) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -43,7 +44,8 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
                     color = "Black",
                     diameter = 1.75,
                     pricePerKilo = 39.99,
-                    colorHex = colorHex
+                    colorHex = colorHex,
+                    orderLink = orderLink
                 )
 
                 filamentDao.insertFilament(filament)

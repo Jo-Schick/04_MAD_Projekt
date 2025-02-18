@@ -18,4 +18,7 @@ interface FilamentDao {
 
     @Query("SELECT * FROM filament_table WHERE id = :id")
     fun getFilamentById(id: Int): LiveData<Filament>
+
+    @Query("UPDATE filament_table SET orderLink = :link WHERE id = :id")
+    fun updateOrderLink(id: Int, link: String)
 }

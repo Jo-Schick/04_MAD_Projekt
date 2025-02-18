@@ -17,7 +17,7 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.User
 
 @Database(
     entities = [User::class, Manufacturer::class, Material::class, Roll::class, Filament::class],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

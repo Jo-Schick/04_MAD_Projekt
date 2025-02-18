@@ -1,5 +1,6 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -7,9 +8,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -23,9 +25,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
@@ -63,7 +68,8 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
     val material by materialViewModel.getMaterial(filament.materialId)
         .observeAsState(initial = null)
 
-    val weightRemaining = (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
+    val weightRemaining =
+        (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
 
     Box(
         modifier = Modifier
@@ -125,7 +131,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            Spacer(modifier = Modifier.height(34.dp))
+            Spacer(modifier = Modifier.height(24.dp))
             UpdateValueScreen(roll, rollViewModel)
         }
     }
@@ -135,21 +141,30 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
 fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
     var text by remember { mutableStateOf("") }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+    Row(
+        modifier = Modifier.fillMaxSize(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
         TextField(
             value = text,
-            onValueChange = { text = it },
-            label = { Text("Gib einen neuen Wert ein") },
-            modifier = Modifier.fillMaxWidth()
+            onValueChange = { input ->
+                if (input.all { it.isDigit() || it == '.' || it == ',' }) {
+                    text = input.replace(',', '.')
+                }
+            },
+            label = {
+                Text(
+                    text = "Neues Restgewicht",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.weight(1f)
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.width(12.dp))
+        //Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = {
@@ -157,12 +172,14 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
                     val newWeightRemaining = text.toDoubleOrNull()
                     if (newWeightRemaining != null) {
                         roll.id.let { rollViewModel.updateWeightRemaining(it, newWeightRemaining) }
-                    } else {
                     }
                 }
             }
         ) {
-            Text("Wert aktualisieren")
+            Image(
+                painter = painterResource(id = R.drawable.check_button),
+                contentDescription = "Add",
+            )
         }
     }
 }

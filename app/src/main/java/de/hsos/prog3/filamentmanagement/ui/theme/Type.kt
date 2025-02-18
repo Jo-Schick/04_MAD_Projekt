@@ -74,5 +74,10 @@ val TypographyPoppins = Typography(
         fontFamily = Poppins,
         fontWeight = FontWeight.Light,
         fontSize = 14.sp
+    ),
+    labelMedium = TextStyle(
+        fontFamily = Poppins,
+        fontWeight = FontWeight.Light,
+        fontSize = 12.sp
     )
 )
