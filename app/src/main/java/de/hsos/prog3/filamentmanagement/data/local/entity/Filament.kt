@@ -18,6 +18,7 @@ data class Filament(
     val manufacturerId: Int,
     val materialId: Int,
     val color: String,
+    val colorHex: String,
     val diameter: Double,
     val pricePerKilo: Double?
 )

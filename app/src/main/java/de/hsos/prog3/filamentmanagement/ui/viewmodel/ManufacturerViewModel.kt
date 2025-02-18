@@ -19,11 +19,16 @@ class ManufacturerViewModel(application: Application) : AndroidViewModel(applica
         val manufacturerDao = AppDatabase.getDatabase(application).manufacturerDao()
         repository = ManufacturerRepository(manufacturerDao)
         allManufacturers = repository.allManufacturers
+
     }
 
     fun addManufacturer(manufacturer: Manufacturer) {
         viewModelScope.launch(Dispatchers.IO) {
             repository.addManufacturer(manufacturer)
         }
+    }
+
+    fun getManufacturersById(id: Int): LiveData<Manufacturer> {
+        return repository.getManufacturerById(id)
     }
 }

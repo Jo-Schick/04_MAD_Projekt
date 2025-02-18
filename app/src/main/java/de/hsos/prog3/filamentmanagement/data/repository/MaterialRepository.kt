@@ -10,4 +10,8 @@ class MaterialRepository(private val materialDao: MaterialDao) {
     suspend fun addMaterial(material: Material) {
         materialDao.insertMaterial(material)
     }
+
+    fun getMaterial(id: Int): LiveData<Material> {
+        return materialDao.getMaterial(id)
+    }
 }

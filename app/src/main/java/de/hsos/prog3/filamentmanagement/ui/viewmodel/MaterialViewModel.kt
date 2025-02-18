@@ -26,4 +26,8 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
             repository.addMaterial(material)
         }
     }
+
+    fun getMaterial(id: Int): LiveData<Material> {
+        return repository.getMaterial(id)
+    }
 }

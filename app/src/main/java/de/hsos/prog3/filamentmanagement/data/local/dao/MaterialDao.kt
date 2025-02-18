@@ -14,4 +14,8 @@ interface MaterialDao {
 
     @Query("SELECT * FROM material_table ORDER BY type ASC")
     fun getAllMaterials(): LiveData<List<Material>>
+
+    @Query("SELECT * FROM material_table WHERE id = :id")
+    fun getMaterial(id: Int): LiveData<Material>
+
 }

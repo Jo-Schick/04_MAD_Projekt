@@ -4,7 +4,6 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
-import androidx.sqlite.db.SupportSQLiteDatabase
 import de.hsos.prog3.filamentmanagement.data.local.dao.FilamentDao
 import de.hsos.prog3.filamentmanagement.data.local.dao.ManufacturerDao
 import de.hsos.prog3.filamentmanagement.data.local.dao.MaterialDao
@@ -15,13 +14,10 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.data.local.entity.User
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
-import kotlinx.coroutines.launch
 
 @Database(
     entities = [User::class, Manufacturer::class, Material::class, Roll::class, Filament::class],
-    version = 1,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {

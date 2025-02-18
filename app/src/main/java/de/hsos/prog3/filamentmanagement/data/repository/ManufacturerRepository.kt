@@ -10,4 +10,9 @@ class ManufacturerRepository(private val manufacturerDao: ManufacturerDao) {
     suspend fun addManufacturer(manufacturer: Manufacturer) {
         manufacturerDao.insertManufacturer(manufacturer)
     }
+
+    fun getManufacturerById(int: Int): LiveData<Manufacturer> {
+        return manufacturerDao.getManufacturerById(int)
+    }
+
 }

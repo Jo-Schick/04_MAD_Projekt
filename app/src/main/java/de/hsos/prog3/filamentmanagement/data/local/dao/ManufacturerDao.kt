@@ -14,4 +14,7 @@ interface ManufacturerDao {
 
     @Query("SELECT * FROM manufacturer_table ORDER BY name ASC")
     fun getAllManufacturers(): LiveData<List<Manufacturer>>
+
+    @Query("SELECT * FROM manufacturer_table WHERE id = :id")
+    fun getManufacturerById(id: Int): LiveData<Manufacturer>
 }
