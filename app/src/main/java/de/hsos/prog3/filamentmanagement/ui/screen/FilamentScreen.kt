@@ -77,20 +77,20 @@ fun FilamentScreen(
         }
         if (filaments.isEmpty()) {
             Column(
-                Modifier
+                modifier =  Modifier
                     .fillMaxWidth()
                     .padding(20.dp),
-                Arrangement.Center,
-                Alignment.CenterHorizontally
+                verticalArrangement =  Arrangement.Center,
+                horizontalAlignment =  Alignment.CenterHorizontally
             ) {
                 Text("Keine Filamente vorhanden")
             }
             Column(
-                Modifier
+                modifier = Modifier
                     .fillMaxSize()
                     .padding(20.dp),
-                Arrangement.Center,
-                Alignment.CenterHorizontally
+                verticalArrangement =  Arrangement.Center,
+                horizontalAlignment =  Alignment.CenterHorizontally
             ) {
                 Text("Lege neue Filamente an!")
                 Text("Tippe einfach auf das +")
