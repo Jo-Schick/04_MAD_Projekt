@@ -8,12 +8,8 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 class RollRepository(private val rollDao: RollDao) {
     val allRolls: LiveData<List<Roll>> = rollDao.getAllRolls().asLiveData()
 
-    fun addRoll(roll: Roll) {
+    suspend fun addRoll(roll: Roll) {
         rollDao.insertRoll(roll)
-    }
-
-    suspend fun updateWeightRemaining(rollId: Int, newWeightRemaining: Double) {
-        rollDao.updateWeightRemaining(rollId, newWeightRemaining)
     }
 
     fun getRollByName(name: String): LiveData<Roll> {

@@ -9,7 +9,6 @@ import androidx.room.PrimaryKey
 data class Roll(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val name: String,
-    val weightRemaining: Int,
     val emptyWeight: Int,
-    val weightOriginal: Int
+    val fullWeight: Int
 )

@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface ManufacturerDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    fun insertManufacturer(manufacturer: Manufacturer): Long
+    suspend fun insertManufacturer(manufacturer: Manufacturer): Long
 
     @Query("SELECT * FROM manufacturer_table ORDER BY name ASC")
     fun getAllManufacturers(): Flow<List<Manufacturer>>

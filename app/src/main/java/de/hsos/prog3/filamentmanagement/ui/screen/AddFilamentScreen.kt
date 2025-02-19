@@ -320,9 +320,8 @@ fun AddFilamentScreen(navController: NavHostController) {
                         Roll(
                             id = 0,
                             name = newRollName,
-                            weightRemaining = newRollWeightRemaining,
                             emptyWeight = newRollEmptyWeight,
-                            weightOriginal = newRollWeightOriginal
+                            fullWeight = newRollWeightOriginal
                         )
                     } else null
 

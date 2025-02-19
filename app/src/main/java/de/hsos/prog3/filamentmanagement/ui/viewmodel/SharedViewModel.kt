@@ -11,11 +11,12 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 
 class SharedViewModel(private val db: AppDatabase) : ViewModel() {
-    val manufacturers: LiveData<List<Manufacturer>> = db.manufacturerDao().getAllManufacturers().asLiveData()
+    val manufacturers: LiveData<List<Manufacturer>> =
+        db.manufacturerDao().getAllManufacturers().asLiveData()
     val materials: LiveData<List<Material>> = db.materialDao().getAllMaterials().asLiveData()
     val rolls: LiveData<List<Roll>> = db.rollDao().getAllRolls().asLiveData()
 
@@ -43,40 +44,60 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
                 val manufacturerDao = db.manufacturerDao()
                 val rollDao = db.rollDao()
 
-                var materialId = materialDao.getMaterialByType(material ?: "").first()?.id
-                var manufacturerId = manufacturerDao.getManufacturerByName(manufacturer ?: "").first()?.id
-                var rollId = rollDao.getRollByName(roll ?: "").first()?.id
+                val materialId = getOrInsertId(
+                    isNewMaterial, newMaterial,
+                    { materialDao.insertMaterial(it).toInt() },
+                    { materialDao.getMaterialByType(material ?: "").firstOrNull()?.id }
+                )
 
-                if (isNewMaterial && newMaterial != null) {
-                    materialId = materialDao.insertMaterial(newMaterial).toInt()
-                }
+                val manufacturerId = getOrInsertId(
+                    isNewManufacturer, newManufacturer,
+                    { manufacturerDao.insertManufacturer(it).toInt() },
+                    { manufacturerDao.getManufacturerByName(manufacturer ?: "").firstOrNull()?.id }
+                )
 
-                if (isNewManufacturer && newManufacturer != null) {
-                   manufacturerId = manufacturerDao.insertManufacturer(newManufacturer).toInt()
-                }
+                val rollId = getOrInsertId(
+                    isNewRoll, newRoll,
+                    { rollDao.insertRoll(it).toInt() },
+                    { rollDao.getRollByName(roll ?: "").firstOrNull()?.id }
+                )
 
-                if (isNewRoll && newRoll != null) {
-                    rollId = rollDao.insertRoll(newRoll).toInt()
-                }
+                // Falls die Rolle nicht gefunden wird, verhindere Absturz
+                val rollWeight = rollDao.getRollById(rollId).firstOrNull()?.fullWeight ?: 0
+
 
                 val filament = Filament(
                     id = 0,
-                    manufacturerId = manufacturerId ?: 0,
-                    materialId = materialId ?: 0,
-                    rollId = rollId ?: 0,
+                    manufacturerId = manufacturerId,
+                    materialId = materialId,
+                    rollId = rollId,
                     color = color,
                     diameter = 1.75,
                     pricePerKilo = 39.99,
                     colorHex = colorHex,
-                    orderLink = orderLink
+                    orderLink = orderLink,
+                    weightRemaining = rollWeight
                 )
 
                 filamentDao.insertFilament(filament)
-
                 _saveState.postValue(true)
+
             } catch (e: Exception) {
                 _saveState.postValue(false)
             }
+        }
+    }
+
+    private suspend fun <T> getOrInsertId(
+        isNew: Boolean,
+        newItem: T?,
+        insertFunction: suspend (T) -> Int,
+        getIdFunction: suspend () -> Int?
+    ): Int {
+        return if (isNew && newItem != null) {
+            insertFunction(newItem)
+        } else {
+            getIdFunction() ?: throw IllegalStateException("Item not found!")
         }
     }
 }

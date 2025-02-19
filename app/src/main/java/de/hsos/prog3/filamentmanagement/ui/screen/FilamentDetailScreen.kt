@@ -78,7 +78,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         .observeAsState(initial = null)
 
     val weightRemaining =
-        (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
+        (filament.weightRemaining.toFloat() ?: 1f) / (roll?.fullWeight?.toFloat() ?: 1f)
 
     Box(
         modifier = Modifier
@@ -126,7 +126,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
-                text = "${roll?.weightOriginal}g",
+                text = "${roll?.fullWeight}g",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
@@ -137,12 +137,12 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
-                text = "${roll?.weightRemaining}g",
+                text = "${filament.weightRemaining}g",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.height(15.dp))
-            UpdateValueScreen(roll, rollViewModel)
+            UpdateValueScreen(filament, filamentViewModel)
             Spacer(modifier = Modifier.height(25.dp))
             Text(
                 text = "Link",
@@ -168,7 +168,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
 }
 
 @Composable
-fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
+fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
     var text by remember { mutableStateOf("") }
 
     Row(
@@ -197,10 +197,10 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
 
         Button(
             onClick = {
-                if (text.isNotEmpty() && roll != null) {
+                if (text.isNotEmpty() && filament != null) {
                     val newWeightRemaining = text.toDoubleOrNull()
                     if (newWeightRemaining != null) {
-                        roll.id.let { rollViewModel.updateWeightRemaining(it, newWeightRemaining) }
+                        filament.id.let { filamentViewModel.updateRemainingWeight(it, newWeightRemaining.toInt()) }
                     }
                 }
             }

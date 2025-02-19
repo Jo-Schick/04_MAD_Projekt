@@ -14,10 +14,7 @@ import java.util.UUID
 @Dao
 interface RollDao {
     @Insert(onConflict = OnConflictStrategy.ABORT)
-    fun insertRoll(roll: Roll): Long
-
-    @Query("UPDATE roll_table SET weightRemaining = :newWeightRemaining WHERE id = :rollId")
-    suspend fun updateWeightRemaining(rollId: Int, newWeightRemaining: Double)
+    suspend fun insertRoll(roll: Roll): Long
 
     @Query("SELECT * FROM roll_table ORDER BY name ASC")
     fun getAllRolls(): Flow<List<Roll>>
