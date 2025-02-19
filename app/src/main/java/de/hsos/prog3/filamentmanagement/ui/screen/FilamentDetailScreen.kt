@@ -29,7 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -44,6 +43,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
+import de.hsos.prog3.filamentmanagement.ui.components.FilamentIcon
+import de.hsos.prog3.filamentmanagement.ui.components.VerticalStockBar
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
@@ -80,7 +81,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         .observeAsState(initial = null)
 
     val materialViewModel: MaterialViewModel = viewModel()
-    val material by materialViewModel.getMaterial(filament.materialId)
+    val material by materialViewModel.getMaterialById(filament.materialId)
         .observeAsState(initial = null)
 
     val weightRemaining =
@@ -177,18 +178,18 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
             if (showDialog) {
                 AlertDialog(onDismissRequest = {
                     showDialog = false
-                }, // Schließt den Dialog beim Tippen außerhalb
+                },
                     title = { Text("Filament löschen") },
                     text = { Text("Bist du sicher, dass du dieses Filament löschen möchtest?") },
                     confirmButton = {
                         Button(onClick = {
-                            showDialog = false // Schließt den Dialog
-                            filamentViewModel.deleteFilamentById(filament.id) // Löscht das Filament
-                            navController.navigate("Filament") // Navigiert zurück
+                            showDialog = false
+                            filamentViewModel.deleteFilamentById(filament.id)
+                            navController.navigate("Filament")
                         }) { Text("Ja, löschen") }
                     },
                     dismissButton = {
-                        Button(onClick = { showDialog = false } // Schließt den Dialog
+                        Button(onClick = { showDialog = false }
                         ) { Text("Abbrechen") }
                     })
             }
@@ -197,7 +198,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
 }
 
 @Composable
-fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
+private fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
     var inputWeight by remember { mutableStateOf("") }
     var calculatedWeight by remember { mutableStateOf(0) }
 
@@ -217,7 +218,6 @@ fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel)
                     val scaleWeight = inputWeight.toDoubleOrNull() ?: 0.0
                     val emptyWeight = roll?.emptyWeight ?: 0
 
-                    // Berechnung des tatsächlichen Restgewichts
                     calculatedWeight = (scaleWeight - emptyWeight).toInt().coerceAtLeast(0)
                 }
             },
@@ -250,7 +250,7 @@ fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel)
 }
 
 @Composable
-fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
+private fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
     var text by remember { mutableStateOf("") }
 
     Row(
@@ -264,7 +264,6 @@ fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentViewModel) 
         )
 
         Spacer(modifier = Modifier.width(12.dp))
-        //Spacer(modifier = Modifier.weight(1f))
 
         Button(onClick = {
             if (text.isNotEmpty() && filament != null) {

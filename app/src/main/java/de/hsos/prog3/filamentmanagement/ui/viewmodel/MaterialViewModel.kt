@@ -27,7 +27,32 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun getMaterial(id: Int): LiveData<Material> {
-        return repository.getMaterial(id)
+    fun getMaterialById(id: Int): LiveData<Material> {
+        return repository.getMaterialById(id)
     }
+
+    fun updateType(id: Int, type: String) {
+        viewModelScope.launch {
+            repository.updateType(id, type)
+        }
+    }
+
+    fun updateDensity(id: Int, density: Double) {
+        viewModelScope.launch {
+            repository.updateDensity(id, density)
+        }
+    }
+
+    fun updateExtrusionTemp(id: Int, extrusionTemp: Int) {
+        viewModelScope.launch {
+            repository.updateExtrusionTemp(id, extrusionTemp)
+        }
+    }
+
+    fun updateBedTemp(id: Int, bedTemp: Int) {
+        viewModelScope.launch {
+            repository.updateBedTemp(id, bedTemp)
+        }
+    }
+
 }

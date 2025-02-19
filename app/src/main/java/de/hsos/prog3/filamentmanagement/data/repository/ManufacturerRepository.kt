@@ -20,4 +20,8 @@ class ManufacturerRepository(private val manufacturerDao: ManufacturerDao) {
     fun getManufacturerByName(name: String): LiveData<Manufacturer> {
         return manufacturerDao.getManufacturerByName(name).asLiveData()
     }
+
+    suspend fun updateName(id: Int, name: String) {
+        manufacturerDao.updateName(id, name)
+    }
 }

@@ -29,6 +29,12 @@ class ManufacturerViewModel(application: Application) : AndroidViewModel(applica
         }
     }
 
+    fun updateName(id: Int, name: String) {
+        viewModelScope.launch {
+            repository.updateName(id, name)
+        }
+    }
+
     fun getManufacturersById(id: Int): LiveData<Manufacturer> {
         return repository.getManufacturerById(id)
     }

@@ -16,9 +16,21 @@ interface MaterialDao {
     fun getAllMaterials(): Flow<List<Material>>
 
     @Query("SELECT * FROM material_table WHERE id = :id")
-    fun getMaterial(id: Int): Flow<Material>
+    fun getMaterialById(id: Int): Flow<Material>
 
     @Query("SELECT * FROM material_table WHERE type = :type LIMIT 1")
     fun getMaterialByType(type: String): Flow<Material>
+
+    @Query("UPDATE material_table SET type = :type WHERE id = :id")
+    suspend fun updateType(id: Int, type: String)
+
+    @Query("UPDATE material_table SET density = :density WHERE id = :id")
+    suspend fun updateDensity(id: Int, density: Double)
+
+    @Query("UPDATE material_table SET extrusionTemp = :extrusionTemp WHERE id = :id")
+    suspend fun updateExtrusionTemp(id: Int, extrusionTemp: Int)
+
+    @Query("UPDATE material_table SET bedTemp = :bedTemp WHERE id = :id")
+    suspend fun updateBedTemp(id: Int, bedTemp: Int)
 
 }

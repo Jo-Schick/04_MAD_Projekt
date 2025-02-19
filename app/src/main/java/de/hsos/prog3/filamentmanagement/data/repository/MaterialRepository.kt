@@ -13,11 +13,27 @@ class MaterialRepository(private val materialDao: MaterialDao) {
         materialDao.insertMaterial(material)
     }
 
-    fun getMaterial(id: Int): LiveData<Material> {
-        return materialDao.getMaterial(id).asLiveData()
+    fun getMaterialById(id: Int): LiveData<Material> {
+        return materialDao.getMaterialById(id).asLiveData()
     }
 
     fun getMaterialByType(type: String): LiveData<Material> {
         return materialDao.getMaterialByType(type).asLiveData()
+    }
+
+    suspend fun updateType(id: Int, type: String) {
+        materialDao.updateType(id, type)
+    }
+
+    suspend fun updateDensity(id: Int, density: Double) {
+        materialDao.updateDensity(id, density)
+    }
+
+    suspend fun updateExtrusionTemp(id: Int, extrusionTemp: Int) {
+        materialDao.updateExtrusionTemp(id, extrusionTemp)
+    }
+
+    suspend fun updateBedTemp(id: Int, bedTemp: Int) {
+        materialDao.updateBedTemp(id, bedTemp)
     }
 }

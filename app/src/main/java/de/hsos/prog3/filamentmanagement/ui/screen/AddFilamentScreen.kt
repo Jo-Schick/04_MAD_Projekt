@@ -305,8 +305,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                             type = newMaterialType,
                             density = newMaterialDensity.toDoubleOrNull() ?: 0.0,
                             extrusionTemp = newMaterialExtrusionTemp.toIntOrNull(),
-                            bedTemp = newMaterialBedTemp.toIntOrNull(),
-                            notes = ""
+                            bedTemp = newMaterialBedTemp.toIntOrNull()
                         )
                     } else null
 

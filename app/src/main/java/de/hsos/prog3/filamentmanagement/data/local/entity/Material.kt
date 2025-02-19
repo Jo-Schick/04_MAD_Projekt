@@ -9,6 +9,5 @@ data class Material(
     val type: String,
     val density: Double,
     val extrusionTemp: Int?,
-    val bedTemp: Int?,
-    val notes: String?
+    val bedTemp: Int?
 )

@@ -20,4 +20,7 @@ interface ManufacturerDao {
 
     @Query("SELECT * FROM manufacturer_table WHERE name = :name LIMIT 1")
     fun getManufacturerByName(name: String): Flow<Manufacturer>
+
+    @Query("UPDATE manufacturer_table SET name = :name WHERE id = :id")
+    suspend fun updateName(id: Int, name: String)
 }
