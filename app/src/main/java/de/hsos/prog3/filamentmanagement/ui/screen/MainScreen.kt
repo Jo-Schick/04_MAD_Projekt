@@ -27,7 +27,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
-import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll

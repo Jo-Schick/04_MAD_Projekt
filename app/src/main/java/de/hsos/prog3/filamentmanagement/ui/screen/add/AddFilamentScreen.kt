@@ -45,6 +45,7 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.ui.components.ColorPicker
 import de.hsos.prog3.filamentmanagement.ui.components.DropdownSelector
+import de.hsos.prog3.filamentmanagement.ui.theme.InnerFrameColor
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.SharedViewModel
 import de.hsos.prog3.filamentmanagement.utils.toHex
 
@@ -148,7 +149,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF232323))
+                    .background(InnerFrameColor)
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -174,7 +175,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF232323))
+                    .background(InnerFrameColor)
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -214,7 +215,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF232323))
+                    .background(InnerFrameColor)
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -228,7 +229,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF232323))
+                    .background(InnerFrameColor)
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -263,7 +264,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF232323))
+                    .background(InnerFrameColor)
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -277,7 +278,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFF232323))
+                    .background(InnerFrameColor)
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
