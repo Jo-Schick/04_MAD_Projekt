@@ -75,21 +75,43 @@ fun FilamentScreen(
                 color = MaterialTheme.colorScheme.onPrimary
             )
         }
+        if (filaments.isEmpty()) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                Arrangement.Center,
+                Alignment.CenterHorizontally
+            ) {
+                Text("Keine Filamente vorhanden")
+            }
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .padding(20.dp),
+                Arrangement.Center,
+                Alignment.CenterHorizontally
+            ) {
+                Text("Lege neue Filamente an!")
+                Text("Tippe einfach auf das +")
+            }
+        } else {
 
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(top = 16.dp)
-                .padding(bottom = 8.dp)
-                .padding(start = 8.dp)
-                .padding(end = 8.dp),
-            contentPadding = PaddingValues(8.dp),
-            horizontalArrangement = Arrangement.spacedBy(30.dp),
-            verticalArrangement = Arrangement.spacedBy(30.dp)
-        ) {
-            items(filaments) { filament ->
-                FilamentCard(navController, filament)
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(2),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(top = 16.dp)
+                    .padding(bottom = 8.dp)
+                    .padding(start = 8.dp)
+                    .padding(end = 8.dp),
+                contentPadding = PaddingValues(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(30.dp),
+                verticalArrangement = Arrangement.spacedBy(30.dp)
+            ) {
+                items(filaments) { filament ->
+                    FilamentCard(navController, filament)
+                }
             }
         }
     }

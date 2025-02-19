@@ -161,11 +161,11 @@ suspend fun insertDummyData(db: AppDatabase) {
             )
         )
 
-        rollDao.insertRoll(Roll(1, "M4P 750g", 150, 1000))
+        rollDao.insertRoll(Roll(1, "M4P 750g", 150, 750))
         rollDao.insertRoll(Roll(2, "2", 400, 1500))
         rollDao.insertRoll(Roll(3, "3", 600, 2000))
 
-        filamentDao.insertFilament(
+        /*filamentDao.insertFilament(
             Filament(
                 1,
                 1,
@@ -206,7 +206,7 @@ suspend fun insertDummyData(db: AppDatabase) {
                 "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
                 400
             )
-        )
+        )*/
 
     }
 }
