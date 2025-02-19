@@ -24,7 +24,7 @@ import kotlinx.coroutines.delay
 fun SplashScreen(navController: NavController) {
     LaunchedEffect(Unit) {
         delay(2000)
-        navController.navigate("Main") {
+        navController.navigate("Filament") {
             popUpTo("Splash") { inclusive = true }
         }
     }

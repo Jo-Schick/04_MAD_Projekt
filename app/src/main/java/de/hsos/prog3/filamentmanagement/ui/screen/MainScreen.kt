@@ -1,10 +1,14 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -12,33 +16,48 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
+import de.hsos.prog3.filamentmanagement.ui.screen.add.AddFilamentScreen
 import de.hsos.prog3.filamentmanagement.ui.screen.detail.FilamentDetailScreen
 import de.hsos.prog3.filamentmanagement.ui.screen.detail.ManufacturerDetailScreen
 import de.hsos.prog3.filamentmanagement.ui.screen.detail.MaterialDetailScreen
 import de.hsos.prog3.filamentmanagement.ui.screen.detail.RollDetailScreen
 import de.hsos.prog3.filamentmanagement.ui.screen.settings.SettingsScreen
+import de.hsos.prog3.filamentmanagement.ui.theme.DarkGrayBackground
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 @Composable
 fun MainScreen() {
-        val context = LocalContext.current
-        val db = remember { AppDatabase.getDatabase(context) }
+    val systemUiController = rememberSystemUiController()
 
-        LaunchedEffect(Unit) {
-            insertDummyData(db)
-        }
+    SideEffect {
+        systemUiController.setStatusBarColor(DarkGrayBackground, darkIcons = false)
+        systemUiController.setNavigationBarColor(DarkGrayBackground, darkIcons = false)
+    }
+
+    val context = LocalContext.current
+    val db = remember { AppDatabase.getDatabase(context) }
+
+    LaunchedEffect(Unit) {
+        insertDummyData(db)
+    }
 
     val navController = rememberNavController()
 
     Scaffold(
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding)) {
+        Box(
+            modifier = Modifier
+                .padding(innerPadding)
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+        ) {
             NavigationGraph(navController)
         }
     }
@@ -46,7 +65,8 @@ fun MainScreen() {
 
 @Composable
 fun NavigationGraph(navController: NavHostController) {
-    NavHost(navController = navController, startDestination = "Filament") {
+    NavHost(navController = navController, startDestination = "Splash") {
+        composable("Splash") { SplashScreen(navController) }
         composable("Filament") { FilamentScreen(navController) }
         composable("Manufacturer") { ManufacturerScreen(navController) }
         composable("Material") { MaterialScreen(navController) }
@@ -85,17 +105,80 @@ suspend fun insertDummyData(db: AppDatabase) {
         manufacturerDao.insertManufacturer(Manufacturer(2, "eSun"))
         manufacturerDao.insertManufacturer(Manufacturer(3, "ColorFabb"))
 
-        materialDao.insertMaterial(Material(1, "PLA", density = 1.24, extrusionTemp = 200, bedTemp = 60))
-        materialDao.insertMaterial(Material(2, "PETG", density = 1.27, extrusionTemp = 230, bedTemp = 80))
-        materialDao.insertMaterial(Material(3, "ABS", density = 1.04, extrusionTemp = 250, bedTemp = 100))
+        materialDao.insertMaterial(
+            Material(
+                1,
+                "PLA",
+                density = 1.24,
+                extrusionTemp = 200,
+                bedTemp = 60
+            )
+        )
+        materialDao.insertMaterial(
+            Material(
+                2,
+                "PETG",
+                density = 1.27,
+                extrusionTemp = 230,
+                bedTemp = 80
+            )
+        )
+        materialDao.insertMaterial(
+            Material(
+                3,
+                "ABS",
+                density = 1.04,
+                extrusionTemp = 250,
+                bedTemp = 100
+            )
+        )
 
         rollDao.insertRoll(Roll(1, "M4P 750g", 150, 1000))
         rollDao.insertRoll(Roll(2, "2", 400, 1500))
         rollDao.insertRoll(Roll(3, "3", 600, 2000))
 
-        filamentDao.insertFilament(Filament(1, 1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black", 800))
-        filamentDao.insertFilament(Filament(2, 2, 2,1, "Transparent Blue", "#49A3E5", 1.75, 29.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black", 500))
-        filamentDao.insertFilament(Filament(3, 3, 3, 1,"Neon Orange", "#C98D2E", 2.85, 34.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black", 400))
+        filamentDao.insertFilament(
+            Filament(
+                1,
+                1,
+                1,
+                1,
+                "Galaxy Black",
+                "#000000",
+                1.75,
+                39.99,
+                "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
+                800
+            )
+        )
+        filamentDao.insertFilament(
+            Filament(
+                2,
+                2,
+                2,
+                1,
+                "Transparent Blue",
+                "#49A3E5",
+                1.75,
+                29.99,
+                "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
+                500
+            )
+        )
+        filamentDao.insertFilament(
+            Filament(
+                3,
+                3,
+                3,
+                1,
+                "Neon Orange",
+                "#C98D2E",
+                2.85,
+                34.99,
+                "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
+                400
+            )
+        )
 
     }
 }
