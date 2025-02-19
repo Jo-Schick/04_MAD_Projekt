@@ -32,7 +32,8 @@ fun SplashScreen(navController: NavController) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .background(MaterialTheme.colorScheme.background)
+            .padding(bottom = 25.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
