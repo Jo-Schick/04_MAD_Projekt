@@ -72,8 +72,6 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
                     materialId = materialId,
                     rollId = rollId,
                     color = color,
-                    diameter = 1.75,
-                    pricePerKilo = 39.99,
                     colorHex = colorHex,
                     orderLink = orderLink,
                     weightRemaining = rollWeight

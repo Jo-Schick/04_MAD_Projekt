@@ -155,13 +155,7 @@ private fun FilamentCard(navController: NavHostController, filament: Filament) {
             }
             Spacer(modifier = Modifier.height(5.dp))
             Text(
-                text = "${material?.type ?: "Unknown"} - ${filament.diameter} mm",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            //Spacer(modifier = Modifier.height(5.dp))
-            Text(
-                text = filament.color,
+                text = "${material?.type ?: "Unknown"} - ${filament.color}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )

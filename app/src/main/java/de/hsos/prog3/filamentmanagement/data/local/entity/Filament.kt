@@ -21,8 +21,6 @@ data class Filament(
     val rollId: Int,
     val color: String,
     val colorHex: String,
-    val diameter: Double,
-    val pricePerKilo: Double?,
     val orderLink: String,
     val weightRemaining: Int
 )

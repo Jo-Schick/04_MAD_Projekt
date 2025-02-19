@@ -108,13 +108,8 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
             )
             Spacer(modifier = Modifier.height(5.dp))
             Text(
-                text = "${material?.type ?: "Unknown"} - ${filament.diameter} mm",
+                text = "${material?.type ?: "Unknown"} - ${filament.color}",
                 style = MaterialTheme.typography.headlineLarge,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            Text(
-                text = filament.color,
-                style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.height(34.dp))
@@ -128,51 +123,89 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 VerticalStockBar(weightRemaining, barWidth = 30.dp, barHeight = 200.dp)
                 Spacer(modifier = Modifier.weight(1f))
             }
-            Spacer(modifier = Modifier.height(34.dp))
-            Text(
-                text = "Originalgewicht",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            Text(
-                text = "${roll?.fullWeight}g",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
             Spacer(modifier = Modifier.height(15.dp))
-            Text(
-                text = "Restgewicht",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-            Text(
-                text = "${filament.weightRemaining}g",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
+            Row {
+                Column {
+                    Text(
+                        text = "Düse",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                    Text(
+                        text = "${material?.extrusionTemp} °C",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+                Spacer(modifier = Modifier.padding(40.dp))
+                Column {
+                    Text(
+                        text = "Bett",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                    Text(
+                        text = "${material?.bedTemp} °C",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(15.dp))
+            Row {
+                Column {
+                    Text(
+                        text = "Rollengröße",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                    Text(
+                        text = "${roll?.fullWeight} g",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+                Spacer(modifier = Modifier.padding(15.dp))
+                Column {
+                    Text(
+                        text = "Restgewicht",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                    Text(
+                        text = "${filament.weightRemaining} g",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onPrimary
+                    )
+                }
+            }
+
             Spacer(modifier = Modifier.height(15.dp))
             UpdateValueScreen(filament, filamentViewModel)
             Spacer(modifier = Modifier.height(25.dp))
             Text(
-                text = "Link",
+                text = "Bestell-Link",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            Text(buildAnnotatedString {
-                withLink(
-                    LinkAnnotation.Url(
-                        filament.orderLink,
-                        TextLinkStyles(
-                            style = SpanStyle(
-                                color = MaterialTheme.colorScheme.primary,
-                                fontSize = 14.sp
+            if(filament.orderLink.isNotEmpty()) {
+                Text(buildAnnotatedString {
+                    withLink(
+                        LinkAnnotation.Url(
+                            filament.orderLink,
+                            TextLinkStyles(
+                                style = SpanStyle(
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontSize = 14.sp
+                                )
                             )
                         )
-                    )
-                ) {
-                    append(filament.orderLink)
-                }
-            })
+                    ) {
+                        append(filament.orderLink)
+                    }
+                })
+            }
             Spacer(modifier = Modifier.height(15.dp))
             UpdateLinkScreen(filament, filamentViewModel)
             Spacer(modifier = Modifier.height(15.dp))
