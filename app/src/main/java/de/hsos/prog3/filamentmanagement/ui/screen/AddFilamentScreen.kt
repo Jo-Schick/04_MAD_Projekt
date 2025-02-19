@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
@@ -50,7 +49,6 @@ import de.hsos.prog3.filamentmanagement.ui.components.DropdownSelector
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.SharedViewModel
 import de.hsos.prog3.filamentmanagement.utils.toHex
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddFilamentScreen(navController: NavHostController) {
     val context = LocalContext.current
