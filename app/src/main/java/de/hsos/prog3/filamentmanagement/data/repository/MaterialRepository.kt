@@ -24,10 +24,6 @@ class MaterialRepository(private val materialDao: MaterialDao) {
         materialDao.updateType(id, type)
     }
 
-    suspend fun updateDensity(id: Int, density: Double) {
-        materialDao.updateDensity(id, density)
-    }
-
     suspend fun updateExtrusionTemp(id: Int, extrusionTemp: Int) {
         materialDao.updateExtrusionTemp(id, extrusionTemp)
     }

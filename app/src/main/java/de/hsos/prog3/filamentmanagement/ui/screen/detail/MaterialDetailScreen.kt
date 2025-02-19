@@ -90,7 +90,6 @@ private fun MaterialDetail(material: Material?) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 UpdateType(material, materialViewModel)
-                UpdateDensity(material, materialViewModel)
                 UpdateExtrusionTemp(material, materialViewModel)
                 UpdateBedTemp(material, materialViewModel)
             }
@@ -123,41 +122,6 @@ private fun UpdateType(material: Material, materialViewModel: MaterialViewModel)
             Image(
                 painter = painterResource(id = R.drawable.check_button),
                 contentDescription = "Add",
-            )
-        }
-    }
-}
-
-@Composable
-private fun UpdateDensity(material: Material, materialViewModel: MaterialViewModel) {
-    var text by remember { mutableStateOf(material.density.toString()) }
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ) {
-        TextField(
-            value = text,
-            onValueChange = { input ->
-                if (input.all { it.isDigit() || it == '.' || it == ',' }) {
-                    text = input.replace(',', '.')  // Komma zu Punkt für Double-Werte
-                }
-            },
-            label = { Text("Dichte aktualisieren", style = MaterialTheme.typography.labelLarge) },
-            modifier = Modifier.weight(1f)
-        )
-
-        Spacer(modifier = Modifier.width(12.dp))
-
-        Button(onClick = {
-            val newDensity = text.toDoubleOrNull()
-            if (newDensity != null) {
-                materialViewModel.updateDensity(material.id, newDensity)
-            }
-        }) {
-            Image(
-                painter = painterResource(id = R.drawable.check_button),
-                contentDescription = "Bestätigen",
             )
         }
     }

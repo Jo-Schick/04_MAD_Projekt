@@ -37,12 +37,6 @@ class MaterialViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    fun updateDensity(id: Int, density: Double) {
-        viewModelScope.launch {
-            repository.updateDensity(id, density)
-        }
-    }
-
     fun updateExtrusionTemp(id: Int, extrusionTemp: Int) {
         viewModelScope.launch {
             repository.updateExtrusionTemp(id, extrusionTemp)

@@ -194,11 +194,6 @@ fun AddFilamentScreen(navController: NavHostController) {
                         placeholder = "Material-Typ (z. B. PLA)"
                     )
                     CustomTextField(
-                        value = newMaterialDensity,
-                        onValueChange = { newMaterialDensity = it },
-                        placeholder = "Dichte (g/cm³)"
-                    )
-                    CustomTextField(
                         value = newMaterialExtrusionTemp,
                         onValueChange = { newMaterialExtrusionTemp = it },
                         placeholder = "Extrusionstemperatur (°C)"
@@ -302,9 +297,8 @@ fun AddFilamentScreen(navController: NavHostController) {
                         Material(
                             id = 0,
                             type = newMaterialType,
-                            density = newMaterialDensity.toDoubleOrNull() ?: 0.0,
-                            extrusionTemp = newMaterialExtrusionTemp.toIntOrNull(),
-                            bedTemp = newMaterialBedTemp.toIntOrNull()
+                            extrusionTemp = newMaterialExtrusionTemp.toInt(),
+                            bedTemp = newMaterialBedTemp.toInt()
                         )
                     } else null
 

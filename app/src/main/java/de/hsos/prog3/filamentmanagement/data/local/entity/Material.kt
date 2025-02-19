@@ -7,7 +7,6 @@ import androidx.room.PrimaryKey
 data class Material(
     @PrimaryKey(autoGenerate = true) val id: Int,
     val type: String,
-    val density: Double,
-    val extrusionTemp: Int?,
-    val bedTemp: Int?
+    val extrusionTemp: Int,
+    val bedTemp: Int
 )

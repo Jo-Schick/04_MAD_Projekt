@@ -77,9 +77,9 @@ abstract class AppDatabase : RoomDatabase() {
 
 
             // Material-Start-Daten
-            materialDao.insertMaterial(Material(0, "PLA", density = 1.24, extrusionTemp = 200, bedTemp = 60))
-            materialDao.insertMaterial(Material(0, "PETG", density = 1.27, extrusionTemp = 230, bedTemp = 80))
-            materialDao.insertMaterial(Material(0, "ABS", density = 1.04, extrusionTemp = 250, bedTemp = 100))
+            materialDao.insertMaterial(Material(0, "PLA", extrusionTemp = 200, bedTemp = 60))
+            materialDao.insertMaterial(Material(0, "PETG", extrusionTemp = 230, bedTemp = 80))
+            materialDao.insertMaterial(Material(0, "ABS", extrusionTemp = 250, bedTemp = 100))
 
             // Rollen-Start-Daten
             rollDao.insertRoll(Roll(0, "M4P 750g", 215, 750))
