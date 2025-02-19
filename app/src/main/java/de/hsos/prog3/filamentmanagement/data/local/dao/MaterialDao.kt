@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MaterialDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertMaterial(material: Material): Long
+    suspend fun insertMaterial(material: Material): Long
 
     @Query("SELECT * FROM material_table ORDER BY type ASC")
     fun getAllMaterials(): Flow<List<Material>>

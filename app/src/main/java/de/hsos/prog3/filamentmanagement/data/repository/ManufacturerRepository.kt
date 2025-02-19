@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 class ManufacturerRepository(private val manufacturerDao: ManufacturerDao) {
     val allManufacturers: LiveData<List<Manufacturer>> = manufacturerDao.getAllManufacturers().asLiveData()
 
-    fun addManufacturer(manufacturer: Manufacturer) {
+    suspend fun addManufacturer(manufacturer: Manufacturer) {
         manufacturerDao.insertManufacturer(manufacturer)
     }
 

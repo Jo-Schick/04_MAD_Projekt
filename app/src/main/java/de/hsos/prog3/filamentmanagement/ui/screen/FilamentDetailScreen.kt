@@ -1,7 +1,5 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
-import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,10 +9,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,17 +29,21 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
-import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
@@ -62,8 +68,12 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         return
     }
 
+    val filamentViewModel: FilamentViewModel = viewModel()
+    val focusManager = LocalFocusManager.current
+    var showDialog by remember { mutableStateOf(false) }
+
     val rollViewModel: RollViewModel = viewModel()
-    val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
+    val roll by rollViewModel.getRollById(filament.rollId).observeAsState(initial = null)
 
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
     val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)
@@ -74,17 +84,19 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         .observeAsState(initial = null)
 
     val weightRemaining =
-        (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
+        (filament.weightRemaining.toFloat() ?: 1f) / (roll?.fullWeight?.toFloat() ?: 1f)
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .padding(45.dp)
+            .clickable{ focusManager.clearFocus() }
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .verticalScroll(rememberScrollState())
                 .padding(8.dp)
         ) {
             Text(
@@ -121,7 +133,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
-                text = "${roll?.weightOriginal}g",
+                text = "${roll?.fullWeight}g",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
@@ -132,43 +144,86 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Text(
-                text = "${roll?.weightRemaining}g",
+                text = "${filament.weightRemaining}g",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.height(15.dp))
-            UpdateValueScreen(roll, rollViewModel)
-            Spacer(modifier = Modifier.height(15.dp))
+            UpdateValueScreen(filament, filamentViewModel)
+            Spacer(modifier = Modifier.height(25.dp))
             Text(
                 text = "Link",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            ClickableLinkText(filament.orderLink)
+            Text(buildAnnotatedString {
+                withLink(
+                    LinkAnnotation.Url(
+                        filament.orderLink,
+                        TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
+                    )
+                ) {
+                    append(filament.orderLink)
+                }
+            })
+            Spacer(modifier = Modifier.height(15.dp))
+            UpdateLinkScreen(filament, filamentViewModel)
+            Spacer(modifier = Modifier.height(15.dp))
+            Button(modifier = Modifier.fillMaxWidth(), onClick = {
+                showDialog = true
+            }) {
+                Text("Löschen")
+            }
+            if (showDialog) {
+                AlertDialog(onDismissRequest = {
+                    showDialog = false
+                }, // Schließt den Dialog beim Tippen außerhalb
+                    title = { Text("Filament löschen") },
+                    text = { Text("Bist du sicher, dass du dieses Filament löschen möchtest?") },
+                    confirmButton = {
+                        Button(onClick = {
+                            showDialog = false // Schließt den Dialog
+                            filamentViewModel.deleteFilamentById(filament.id) // Löscht das Filament
+                            navController.navigate("Filament") // Navigiert zurück
+                        }) { Text("Ja, löschen") }
+                    },
+                    dismissButton = {
+                        Button(onClick = { showDialog = false } // Schließt den Dialog
+                        ) { Text("Abbrechen") }
+                    })
+            }
         }
     }
 }
 
 @Composable
-fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
-    var text by remember { mutableStateOf("") }
+fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
+    var inputWeight by remember { mutableStateOf("") }
+    var calculatedWeight by remember { mutableStateOf(0) }
+
+    val rollViewModel: RollViewModel = viewModel()
+    val roll by rollViewModel.getRollById(filament?.rollId ?: 0).observeAsState(initial = null)
+
 
     Row(
-        modifier = Modifier.fillMaxSize(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
     ) {
         TextField(
-            value = text,
+            value = inputWeight,
             onValueChange = { input ->
                 if (input.all { it.isDigit() || it == '.' || it == ',' }) {
-                    text = input.replace(',', '.')
+                    inputWeight = input.replace(',', '.')
+
+                    val scaleWeight = inputWeight.toDoubleOrNull() ?: 0.0
+                    val emptyWeight = roll?.emptyWeight ?: 0
+
+                    // Berechnung des tatsächlichen Restgewichts
+                    calculatedWeight = (scaleWeight - emptyWeight).toInt().coerceAtLeast(0)
                 }
             },
             label = {
                 Text(
-                    text = "Neues Restgewicht",
-                    style = MaterialTheme.typography.labelLarge
+                    text = "Waagengewicht eingeben", style = MaterialTheme.typography.labelLarge
                 )
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -176,18 +231,16 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
         )
 
         Spacer(modifier = Modifier.width(12.dp))
-        //Spacer(modifier = Modifier.weight(1f))
 
-        Button(
-            onClick = {
-                if (text.isNotEmpty() && roll != null) {
-                    val newWeightRemaining = text.toDoubleOrNull()
-                    if (newWeightRemaining != null) {
-                        roll.id.let { rollViewModel.updateWeightRemaining(it, newWeightRemaining) }
-                    }
+        Button(onClick = {
+            if (calculatedWeight > 0 && filament != null) {
+                filament.id.let {
+                    filamentViewModel.updateRemainingWeight(
+                        it, calculatedWeight
+                    )
                 }
             }
-        ) {
+        }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
                 contentDescription = "Add",
@@ -197,18 +250,31 @@ fun UpdateValueScreen(roll: Roll?, rollViewModel: RollViewModel) {
 }
 
 @Composable
-fun ClickableLinkText(orderLink: String) {
-    val context = LocalContext.current
+fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
+    var text by remember { mutableStateOf("") }
 
-    Text(
-        text = orderLink,
-        style = MaterialTheme.typography.bodyLarge.copy(
-            color = MaterialTheme.colorScheme.primary,
-            textDecoration = TextDecoration.Underline
-        ),
-        modifier = Modifier.clickable {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(orderLink))
-            context.startActivity(intent)
+    Row(
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+    ) {
+        TextField(value = text, onValueChange = { text = it }, label = {
+            Text(
+                text = "Link aktualisieren", style = MaterialTheme.typography.labelLarge
+            )
+        }, modifier = Modifier.weight(1f)
+        )
+
+        Spacer(modifier = Modifier.width(12.dp))
+        //Spacer(modifier = Modifier.weight(1f))
+
+        Button(onClick = {
+            if (text.isNotEmpty() && filament != null) {
+                filament.id.let { filamentViewModel.updateOrderLink(it, text) }
+            }
+        }) {
+            Image(
+                painter = painterResource(id = R.drawable.check_button),
+                contentDescription = "Add",
+            )
         }
-    )
+    }
 }

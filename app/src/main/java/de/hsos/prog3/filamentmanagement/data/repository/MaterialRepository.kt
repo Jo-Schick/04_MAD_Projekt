@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.Flow
 class MaterialRepository(private val materialDao: MaterialDao) {
     val allMaterials: LiveData<List<Material>> = materialDao.getAllMaterials().asLiveData()
 
-    fun addMaterial(material: Material) {
+    suspend fun addMaterial(material: Material) {
         materialDao.insertMaterial(material)
     }
 
