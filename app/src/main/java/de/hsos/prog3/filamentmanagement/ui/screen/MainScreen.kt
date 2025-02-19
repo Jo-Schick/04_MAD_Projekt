@@ -51,13 +51,6 @@ fun MainScreen() {
         systemUiController.setNavigationBarColor(DarkGrayBackground, darkIcons = false)
     }
 
-    val context = LocalContext.current
-    val db = remember { AppDatabase.getDatabase(context) }
-
-    LaunchedEffect(Unit) {
-        insertDummyData(db)
-    }
-
     val navController = rememberNavController()
     val currentDestination = navController.currentBackStackEntryAsState().value?.destination?.route
 
@@ -117,96 +110,5 @@ fun NavigationGraph(navController: NavHostController) {
             val materialId = backStackEntry.arguments?.getString("materialId") ?: "Unknown"
             MaterialDetailScreen(materialId)
         }
-    }
-}
-
-suspend fun insertDummyData(db: AppDatabase) {
-    withContext(Dispatchers.IO) {
-        val manufacturerDao = db.manufacturerDao()
-        val materialDao = db.materialDao()
-        val filamentDao = db.filamentDao()
-        val rollDao = db.rollDao()
-
-        db.clearAllTables()
-
-        manufacturerDao.insertManufacturer(Manufacturer(1, "Prusament"))
-        manufacturerDao.insertManufacturer(Manufacturer(2, "eSun"))
-        manufacturerDao.insertManufacturer(Manufacturer(3, "ColorFabb"))
-
-        materialDao.insertMaterial(
-            Material(
-                1,
-                "PLA",
-                density = 1.24,
-                extrusionTemp = 200,
-                bedTemp = 60
-            )
-        )
-        materialDao.insertMaterial(
-            Material(
-                2,
-                "PETG",
-                density = 1.27,
-                extrusionTemp = 230,
-                bedTemp = 80
-            )
-        )
-        materialDao.insertMaterial(
-            Material(
-                3,
-                "ABS",
-                density = 1.04,
-                extrusionTemp = 250,
-                bedTemp = 100
-            )
-        )
-
-        rollDao.insertRoll(Roll(1, "M4P 750g", 150, 750))
-        rollDao.insertRoll(Roll(2, "2", 400, 1500))
-        rollDao.insertRoll(Roll(3, "3", 600, 2000))
-
-        /*filamentDao.insertFilament(
-            Filament(
-                1,
-                1,
-                1,
-                1,
-                "Galaxy Black",
-                "#000000",
-                1.75,
-                39.99,
-                "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
-                800
-            )
-        )
-        filamentDao.insertFilament(
-            Filament(
-                2,
-                2,
-                2,
-                1,
-                "Transparent Blue",
-                "#49A3E5",
-                1.75,
-                29.99,
-                "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
-                500
-            )
-        )
-        filamentDao.insertFilament(
-            Filament(
-                3,
-                3,
-                3,
-                1,
-                "Neon Orange",
-                "#C98D2E",
-                2.85,
-                34.99,
-                "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black",
-                400
-            )
-        )*/
-
     }
 }
