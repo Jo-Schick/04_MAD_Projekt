@@ -169,22 +169,33 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
 
 @Composable
 fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
-    var text by remember { mutableStateOf("") }
+    var inputWeight by remember { mutableStateOf("") }
+    var calculatedWeight by remember { mutableStateOf(0) }
+
+    val rollViewModel: RollViewModel = viewModel()
+    val roll by rollViewModel.getRollById(filament?.rollId ?: 0).observeAsState(initial = null)
+
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
         TextField(
-            value = text,
+            value = inputWeight,
             onValueChange = { input ->
                 if (input.all { it.isDigit() || it == '.' || it == ',' }) {
-                    text = input.replace(',', '.')
+                    inputWeight = input.replace(',', '.')
+
+                    val scaleWeight = inputWeight.toDoubleOrNull() ?: 0.0
+                    val emptyWeight = roll?.emptyWeight ?: 0
+
+                    // Berechnung des tatsächlichen Restgewichts
+                    calculatedWeight = (scaleWeight - emptyWeight).toInt().coerceAtLeast(0)
                 }
             },
             label = {
                 Text(
-                    text = "Neues Restgewicht",
+                    text = "Waagengewicht eingeben",
                     style = MaterialTheme.typography.labelLarge
                 )
             },
@@ -193,15 +204,11 @@ fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel)
         )
 
         Spacer(modifier = Modifier.width(12.dp))
-        //Spacer(modifier = Modifier.weight(1f))
 
         Button(
             onClick = {
-                if (text.isNotEmpty() && filament != null) {
-                    val newWeightRemaining = text.toDoubleOrNull()
-                    if (newWeightRemaining != null) {
-                        filament.id.let { filamentViewModel.updateRemainingWeight(it, newWeightRemaining.toInt()) }
-                    }
+                if (calculatedWeight > 0 && filament != null) {
+                    filament.id.let { filamentViewModel.updateRemainingWeight(it, calculatedWeight) }
                 }
             }
         ) {
