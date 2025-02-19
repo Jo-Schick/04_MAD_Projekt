@@ -2,7 +2,9 @@ package de.hsos.prog3.filamentmanagement.ui.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -33,6 +35,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -79,17 +83,11 @@ fun AddFilamentScreen(navController: NavHostController) {
 
     var newRollName by remember { mutableStateOf("") }
     var newRollWeightOriginal by remember { mutableIntStateOf(0) }
-    var newRollWeightRemaining by remember { mutableIntStateOf(0) }
     var newRollEmptyWeight by remember { mutableIntStateOf(0) }
 
     // Farbe & Farb-Picker
     var color by remember { mutableStateOf("") }
     var selectedColor by remember { mutableStateOf(Color.Red) }
-    var isColorPickerActive by remember { mutableStateOf(true) }
-
-    // Rollengröße
-    val rollSizes = listOf("500g", "750g", "1000g")
-    var selectedRollSize by remember { mutableStateOf(rollSizes[0]) }
 
     // Bestelllink
     var orderLink by remember { mutableStateOf("") }
@@ -264,12 +262,11 @@ fun AddFilamentScreen(navController: NavHostController) {
             ) {
                 Text("Icon Farbe")
 
-                if (isColorPickerActive) {
-                    ColorPicker(
-                        selectedColor = selectedColor,
-                        onColorSelected = { selectedColor = it }
-                    )
-                }
+                ColorPicker(
+                    selectedColor = selectedColor,
+                    onColorSelected = { selectedColor = it }
+                )
+
             }
 
             Column(
