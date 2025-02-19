@@ -15,7 +15,7 @@ class FilamentRepository(private val filamentDao: FilamentDao) {
         return filamentDao.getFilamentById(int)
     }
 
-    suspend fun updateOrderLink(rollId: Int, link: String) {
-        filamentDao.updateOrderLink(rollId, link)
+    suspend fun updateOrderLink(id: Int, link: String) {
+        filamentDao.updateOrderLink(id, link)
     }
 }
