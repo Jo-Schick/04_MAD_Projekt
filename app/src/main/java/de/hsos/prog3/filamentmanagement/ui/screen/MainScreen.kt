@@ -20,7 +20,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -105,7 +104,6 @@ fun NavigationGraph(navController: NavHostController) {
         composable("Material") { MaterialScreen() }
         composable("Roll") { RollGridScreen(navController) }
         composable("User") { UserScreen() }
-        composable("addFilament") { AddFilamentScreen() }
         composable("FilamentDetail/{filamentId}") { backStackEntry ->
             val filamentId = backStackEntry.arguments?.getString("filamentId") ?: "Unknown"
             FilamentDetailScreen(navController, filamentId)
@@ -138,12 +136,13 @@ suspend fun insertDummyData(db: AppDatabase) {
         materialDao.insertMaterial(Material(2, "PETG", density = 1.27, extrusionTemp = 230, bedTemp = 80, notes = "Keine Infos"))
         materialDao.insertMaterial(Material(3, "ABS", density = 1.04, extrusionTemp = 250, bedTemp = 100, notes = "Keine Infos"))
 
-        filamentDao.insertFilament(Filament(1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
-        filamentDao.insertFilament(Filament(2, 2, 2, "Transparent Blue", "#49A3E5", 1.75, 29.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
-        filamentDao.insertFilament(Filament(3, 3, 3, "Neon Orange", "#C98D2E", 2.85, 34.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
+        rollDao.insertRoll(Roll(1, "M4P 750g", 2000,1000, 100))
+        rollDao.insertRoll(Roll(2, "2", 2500,1500, 150))
+        rollDao.insertRoll(Roll(3, "3", 1000,200, 200))
 
-        rollDao.insertRoll(Roll(1, 1, 2000.0,1000.0, 100.0))
-        rollDao.insertRoll(Roll(2, 2, 2500.0,1500.0, 150.0))
-        rollDao.insertRoll(Roll(3, 3, 1000.0,200.00, 200.0))
+        filamentDao.insertFilament(Filament(1, 1, 1, 1, "Galaxy Black", "#000000", 1.75, 39.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
+        filamentDao.insertFilament(Filament(2, 2, 2,1, "Transparent Blue", "#49A3E5", 1.75, 29.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
+        filamentDao.insertFilament(Filament(3, 3, 3, 1,"Neon Orange", "#C98D2E", 2.85, 34.99, "https://www.3djake.de/polymaker/polyterra-pla-charcoal-black"))
+
     }
 }

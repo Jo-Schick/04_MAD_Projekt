@@ -33,7 +33,7 @@ class RollViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun getRollByFilamentId(id: Int): LiveData<Roll> {
-        return repository.getRollByFilamentId(id)
+    fun getRollById(id: Int): LiveData<Roll> {
+        return repository.getRollById(id)
     }
 }

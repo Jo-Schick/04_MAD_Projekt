@@ -9,6 +9,7 @@ import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
+import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -16,17 +17,21 @@ import kotlinx.coroutines.launch
 class SharedViewModel(private val db: AppDatabase) : ViewModel() {
     val manufacturers: LiveData<List<Manufacturer>> = db.manufacturerDao().getAllManufacturers().asLiveData()
     val materials: LiveData<List<Material>> = db.materialDao().getAllMaterials().asLiveData()
+    val rolls: LiveData<List<Roll>> = db.rollDao().getAllRolls().asLiveData()
 
     private val _saveState = MutableLiveData<Boolean>()
-    val saveState: LiveData<Boolean> get() = _saveState
+//    val saveState: LiveData<Boolean> get() = _saveState
 
     fun saveFilament(
         manufacturer: String?,
         material: String?,
+        roll: String?,
         color: String,
         colorHex: String,
         isNewManufacturer: Boolean,
         newManufacturer: Manufacturer?,
+        isNewRoll: Boolean,
+        newRoll: Roll?,
         isNewMaterial: Boolean,
         newMaterial: Material?,
         orderLink: String
@@ -36,9 +41,11 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
                 val materialDao = db.materialDao()
                 val filamentDao = db.filamentDao()
                 val manufacturerDao = db.manufacturerDao()
+                val rollDao = db.rollDao()
 
                 var materialId = materialDao.getMaterialByType(material ?: "").first()?.id
                 var manufacturerId = manufacturerDao.getManufacturerByName(manufacturer ?: "").first()?.id
+                var rollId = rollDao.getRollByName(roll ?: "").first()?.id
 
                 if (isNewMaterial && newMaterial != null) {
                     materialId = materialDao.insertMaterial(newMaterial).toInt()
@@ -48,10 +55,15 @@ class SharedViewModel(private val db: AppDatabase) : ViewModel() {
                    manufacturerId = manufacturerDao.insertManufacturer(newManufacturer).toInt()
                 }
 
+                if (isNewRoll && newRoll != null) {
+                    rollId = rollDao.insertRoll(newRoll).toInt()
+                }
+
                 val filament = Filament(
                     id = 0,
                     manufacturerId = manufacturerId ?: 0,
                     materialId = materialId ?: 0,
+                    rollId = rollId ?: 0,
                     color = color,
                     diameter = 1.75,
                     pricePerKilo = 39.99,

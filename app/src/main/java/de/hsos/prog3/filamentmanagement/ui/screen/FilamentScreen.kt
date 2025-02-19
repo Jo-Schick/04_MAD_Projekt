@@ -106,7 +106,7 @@ fun FilamentGridScreen(navController: NavHostController, filamentViewModel: Fila
 @Composable
 fun FilamentCard(navController: NavHostController, filament: Filament) {
     val rollViewModel: RollViewModel = viewModel()
-    val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
+    val roll by rollViewModel.getRollById(filament.rollId).observeAsState(initial = null)
 
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
     val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId).observeAsState()

@@ -67,7 +67,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
     val filamentViewModel: FilamentViewModel = viewModel()
 
     val rollViewModel: RollViewModel = viewModel()
-    val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
+    val roll by rollViewModel.getRollById(filament.rollId).observeAsState(initial = null)
 
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
     val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)

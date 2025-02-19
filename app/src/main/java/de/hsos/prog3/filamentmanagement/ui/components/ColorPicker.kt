@@ -16,15 +16,11 @@ import de.hsos.prog3.filamentmanagement.utils.toHex
 fun ColorPicker(
     selectedColor: Color,
     onColorSelected: (Color) -> Unit,
-    onPickerActive: (Boolean) -> Unit
 ) {
     val controller = rememberColorPickerController()
     var colorState by remember { mutableStateOf(selectedColor) }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        LaunchedEffect(controller) {
-            onPickerActive(true)
-        }
 
         HsvColorPicker(
             modifier = Modifier
@@ -37,28 +33,27 @@ fun ColorPicker(
             }
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "HEX: ${colorState.toHex()}",
-            style = MaterialTheme.typography.bodyMedium
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Box(
-            modifier = Modifier
-                .size(50.dp)
-                .background(colorState)
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Button(onClick = {
-            onColorSelected(colorState)
-            onPickerActive(true)
-        }) {
-            Text("Farbe übernehmen")
+        LaunchedEffect(controller) {
+            snapshotFlow { controller.selectedColor.value }
+                .collect { newColor ->
+                    onColorSelected(newColor)
+                }
         }
+
+        Row(
+            horizontalArrangement = Arrangement.Center
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(50.dp)
+                    .background(colorState)
+            )
+
+            Text(
+                text = "HEX: ${colorState.toHex()}",
+                style = MaterialTheme.typography.titleSmall
+            )
+        }
+
     }
 }

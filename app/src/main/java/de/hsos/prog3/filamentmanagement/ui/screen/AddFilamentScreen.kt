@@ -16,19 +16,18 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,37 +41,46 @@ import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.database.AppDatabase
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
+import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.ui.components.ColorPicker
 import de.hsos.prog3.filamentmanagement.ui.components.DropdownSelector
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.SharedViewModel
 import de.hsos.prog3.filamentmanagement.utils.toHex
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddFilamentScreen(navController: NavHostController) {
     val context = LocalContext.current
     val db = remember { AppDatabase.getDatabase(context) }
     val viewModel = remember { SharedViewModel(db) }
-    val coroutineScope = rememberCoroutineScope()
+//    val coroutineScope = rememberCoroutineScope()
 
     val manufacturers by viewModel.manufacturers.observeAsState(emptyList())
     val materials by viewModel.materials.observeAsState(emptyList())
+    val rolls by viewModel.rolls.observeAsState(emptyList())
 
     val materialOptions = listOf("Neues Material") + materials.map { it.type }
     val manufacturerOptions = listOf("Neuer Hersteller") + manufacturers.map { it.name }
+    val rollOptions = listOf("Neue Rolle") + rolls.map { it.name }
+
     var selectedManufacturer by remember { mutableStateOf<String?>(null) }
     var selectedMaterial by remember { mutableStateOf<String?>(null) }
+    var selectedRoll by remember { mutableStateOf<String?>(null) }
+
     var isNewMaterial by remember { mutableStateOf(false) }
     var isNewManufacturer by remember { mutableStateOf(false) }
+    var isNewRoll by remember { mutableStateOf(false) }
 
-    //Felder für neuen Hersteller
     var newManufacturerName by remember { mutableStateOf("") }
 
-    // Felder für neues Material
     var newMaterialType by remember { mutableStateOf("") }
     var newMaterialDensity by remember { mutableStateOf("") }
     var newMaterialExtrusionTemp by remember { mutableStateOf("") }
     var newMaterialBedTemp by remember { mutableStateOf("") }
+
+    var newRollName by remember { mutableStateOf("") }
+    var newRollWeightOriginal by remember { mutableIntStateOf(0) }
+    var newRollWeightRemaining by remember { mutableIntStateOf(0) }
+    var newRollEmptyWeight by remember { mutableIntStateOf(0) }
 
     // Farbe & Farb-Picker
     var color by remember { mutableStateOf("") }
@@ -88,7 +96,9 @@ fun AddFilamentScreen(navController: NavHostController) {
 
     LaunchedEffect(manufacturers, materials) {
         if (manufacturers.isNotEmpty() && selectedManufacturer == null) {
-            selectedManufacturer = manufacturers[0]
+            selectedManufacturer = manufacturers[0].toString()
+        }
+    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -140,10 +150,11 @@ fun AddFilamentScreen(navController: NavHostController) {
                 )
 
                 if (isNewManufacturer) {
-                    OutlinedTextField(
+                    CustomTextField(
                         value = newManufacturerName,
                         onValueChange = { newManufacturerName = it },
-                        placeholder = { Text("Hersteller-Name") })
+                        placeholder = "Hersteller-Name"
+                    )
                 }
 
             }
@@ -167,22 +178,26 @@ fun AddFilamentScreen(navController: NavHostController) {
                 )
 
                 if (isNewMaterial) {
-                    OutlinedTextField(
+                    CustomTextField(
                         value = newMaterialType,
                         onValueChange = { newMaterialType = it },
-                        placeholder = { Text("Material-Typ (z. B. PLA)") })
-                    OutlinedTextField(
+                        placeholder = "Material-Typ (z. B. PLA)"
+                    )
+                    CustomTextField(
                         value = newMaterialDensity,
                         onValueChange = { newMaterialDensity = it },
-                        placeholder = { Text("Dichte (g/cm³)") })
-                    OutlinedTextField(
+                        placeholder = "Dichte (g/cm³)"
+                    )
+                    CustomTextField(
                         value = newMaterialExtrusionTemp,
                         onValueChange = { newMaterialExtrusionTemp = it },
-                        placeholder = { Text("Extrusionstemperatur (°C)") })
-                    OutlinedTextField(
+                        placeholder = "Extrusionstemperatur (°C)"
+                    )
+                    CustomTextField(
                         value = newMaterialBedTemp,
                         onValueChange = { newMaterialBedTemp = it },
-                        placeholder = { Text("Betttemperatur (°C)") })
+                        placeholder = "Betttemperatur (°C)"
+                    )
                 }
             }
 
@@ -195,10 +210,10 @@ fun AddFilamentScreen(navController: NavHostController) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text("Farbe")
-                OutlinedTextField(
+                CustomTextField(
                     value = color,
                     onValueChange = { color = it },
-                    placeholder = { Text("Bitte angeben") }
+                    placeholder = "Bitte angeben"
                 )
             }
 
@@ -210,12 +225,33 @@ fun AddFilamentScreen(navController: NavHostController) {
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text("Rollengröße")
+                Text("Rolle")
                 DropdownSelector(
-                    items = rollSizes,
-                    selectedItem = selectedRollSize,
-                    onItemSelected = { selectedRollSize = it }
+                    items = rollOptions,
+                    selectedItem = selectedRoll ?: "",
+                    onItemSelected = { name ->
+                        selectedRoll = name
+                        isNewRoll = name == "Neue Rolle"
+                    }
                 )
+
+                if (isNewRoll) {
+                    CustomTextField(
+                        value = newRollName,
+                        onValueChange = { newRollName = it },
+                        placeholder = "Name (z.B. M4P 750g)"
+                    )
+                    CustomTextField(
+                        value = if (newRollWeightOriginal == 0) "" else newRollWeightOriginal.toString(),
+                        onValueChange = { newRollWeightOriginal = it.toIntOrNull() ?: 0 },
+                        placeholder = "Größe (g)"
+                    )
+                    CustomTextField(
+                        value = if (newRollEmptyWeight == 0) "" else newRollEmptyWeight.toString(),
+                        onValueChange = { newRollEmptyWeight = it.toIntOrNull() ?: 0 },
+                        placeholder = "Leergewicht (g)"
+                    )
+                }
             }
 
             Column(
@@ -231,8 +267,7 @@ fun AddFilamentScreen(navController: NavHostController) {
                 if (isColorPickerActive) {
                     ColorPicker(
                         selectedColor = selectedColor,
-                        onColorSelected = { selectedColor = it },
-                        onPickerActive = { isColorPickerActive = it }
+                        onColorSelected = { selectedColor = it }
                     )
                 }
             }
@@ -281,15 +316,28 @@ fun AddFilamentScreen(navController: NavHostController) {
                         )
                     } else null
 
+                    val roll = if (isNewRoll) {
+                        Roll(
+                            id = 0,
+                            name = newRollName,
+                            weightRemaining = newRollWeightRemaining,
+                            emptyWeight = newRollEmptyWeight,
+                            weightOriginal = newRollWeightOriginal
+                        )
+                    } else null
+
                     viewModel.saveFilament(
                         manufacturer = selectedManufacturer,
                         material = selectedMaterial,
+                        roll = selectedRoll,
                         color = color,
                         colorHex = selectedColor.toHex(),
                         isNewManufacturer = isNewManufacturer,
                         newManufacturer = manufacturer,
                         isNewMaterial = isNewMaterial,
                         newMaterial = material,
+                        newRoll = roll,
+                        isNewRoll = isNewRoll,
                         orderLink = orderLink
                     )
                     navController.navigate("Filament")
@@ -300,3 +348,26 @@ fun AddFilamentScreen(navController: NavHostController) {
         }
     }
 }
+
+
+@Composable
+fun CustomTextField(
+    value: String,
+    onValueChange: (String) -> Unit,
+    placeholder: String,
+    modifier: Modifier = Modifier
+) {
+    OutlinedTextField(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(Color(0xFF454545)),
+        colors = TextFieldDefaults.colors(
+            focusedIndicatorColor = Color(0xFF555555),
+            unfocusedIndicatorColor = Color(0xFF999999)
+        ),
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = { Text(placeholder) }
+    )
+}
+
