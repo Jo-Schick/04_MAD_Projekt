@@ -2,6 +2,7 @@ package de.hsos.prog3.filamentmanagement.ui.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
@@ -66,7 +69,9 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
     }
 
     val filamentViewModel: FilamentViewModel = viewModel()
+    val focusManager = LocalFocusManager.current
     var showDialog by remember { mutableStateOf(false) }
+
     val rollViewModel: RollViewModel = viewModel()
     val roll by rollViewModel.getRollById(filament.rollId).observeAsState(initial = null)
 
@@ -86,6 +91,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .padding(45.dp)
+            .clickable{ focusManager.clearFocus() }
     ) {
         Column(
             modifier = Modifier

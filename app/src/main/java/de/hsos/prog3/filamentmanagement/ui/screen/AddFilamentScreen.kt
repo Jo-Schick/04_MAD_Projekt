@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,7 +24,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableIntStateOf
@@ -36,9 +34,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.PointerEventPass
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
@@ -57,7 +54,7 @@ fun AddFilamentScreen(navController: NavHostController) {
     val context = LocalContext.current
     val db = remember { AppDatabase.getDatabase(context) }
     val viewModel = remember { SharedViewModel(db) }
-//    val coroutineScope = rememberCoroutineScope()
+    val focusManager = LocalFocusManager.current
 
     val manufacturers by viewModel.manufacturers.observeAsState(emptyList())
     val materials by viewModel.materials.observeAsState(emptyList())
@@ -99,8 +96,12 @@ fun AddFilamentScreen(navController: NavHostController) {
     fun validateInput(): Boolean {
         val missing = mutableListOf<String>()
 
-        if (selectedManufacturer.isNullOrBlank() || (isNewManufacturer && newManufacturerName.isBlank())) missing.add("Hersteller")
-        if (selectedMaterial.isNullOrBlank() || (isNewMaterial && newMaterialType.isBlank())) missing.add("Material")
+        if (selectedManufacturer.isNullOrBlank() || (isNewManufacturer && newManufacturerName.isBlank())) missing.add(
+            "Hersteller"
+        )
+        if (selectedMaterial.isNullOrBlank() || (isNewMaterial && newMaterialType.isBlank())) missing.add(
+            "Material"
+        )
         if (selectedRoll.isNullOrBlank() || (isNewRoll && newRollName.isBlank())) missing.add("Rolle")
         if (color.isBlank()) missing.add("Farbe")
 
@@ -117,18 +118,17 @@ fun AddFilamentScreen(navController: NavHostController) {
         modifier = Modifier
             .fillMaxSize()
             .padding(5.dp)
+            .clickable{ focusManager.clearFocus() }
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
                 painter = painterResource(R.drawable.logo_filament),
                 contentDescription = "Logo",
-                modifier = Modifier
-                    .size(75.dp)
+                modifier = Modifier.size(75.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(
@@ -154,14 +154,12 @@ fun AddFilamentScreen(navController: NavHostController) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text("Hersteller")
-                DropdownSelector(
-                    items = manufacturerOptions,
+                DropdownSelector(items = manufacturerOptions,
                     selectedItem = selectedManufacturer ?: "",
                     onItemSelected = { name ->
                         selectedManufacturer = name
                         isNewManufacturer = name == "Neuer Hersteller"
-                    }
-                )
+                    })
 
                 if (isNewManufacturer) {
                     CustomTextField(
@@ -182,14 +180,12 @@ fun AddFilamentScreen(navController: NavHostController) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text("Material")
-                DropdownSelector(
-                    items = materialOptions,
+                DropdownSelector(items = materialOptions,
                     selectedItem = selectedMaterial ?: "",
                     onItemSelected = { type ->
                         selectedMaterial = type
                         isNewMaterial = type == "Neues Material"
-                    }
-                )
+                    })
 
                 if (isNewMaterial) {
                     CustomTextField(
@@ -225,9 +221,7 @@ fun AddFilamentScreen(navController: NavHostController) {
             ) {
                 Text("Farbe")
                 CustomTextField(
-                    value = color,
-                    onValueChange = { color = it },
-                    placeholder = "Bitte angeben"
+                    value = color, onValueChange = { color = it }, placeholder = "Bitte angeben"
                 )
             }
 
@@ -240,14 +234,12 @@ fun AddFilamentScreen(navController: NavHostController) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text("Rolle")
-                DropdownSelector(
-                    items = rollOptions,
+                DropdownSelector(items = rollOptions,
                     selectedItem = selectedRoll ?: "",
                     onItemSelected = { name ->
                         selectedRoll = name
                         isNewRoll = name == "Neue Rolle"
-                    }
-                )
+                    })
 
                 if (isNewRoll) {
                     CustomTextField(
@@ -278,10 +270,7 @@ fun AddFilamentScreen(navController: NavHostController) {
             ) {
                 Text("Icon Farbe")
 
-                ColorPicker(
-                    selectedColor = selectedColor,
-                    onColorSelected = { selectedColor = it }
-                )
+                ColorPicker(selectedColor = selectedColor, onColorSelected = { selectedColor = it })
 
             }
 
@@ -294,85 +283,78 @@ fun AddFilamentScreen(navController: NavHostController) {
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text("Link")
-                TextField(
-                    value = orderLink,
-                    onValueChange = { orderLink = it },
-                    label = {
-                        Text(
-                            text = "Bestelllink",
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(50.dp)
+                TextField(value = orderLink, onValueChange = { orderLink = it }, label = {
+                    Text(
+                        text = "Bestelllink", style = MaterialTheme.typography.labelLarge
+                    )
+                }, modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp)
                 )
             }
 
-            Button(
-                onClick = {
-                    if (validateInput()) {
-                        val manufacturer = if (isNewManufacturer) {
-                            Manufacturer(id = 0, name = newManufacturerName)
-                        } else null
+            Button(onClick = {
+                if (validateInput()) {
+                    val manufacturer = if (isNewManufacturer) {
+                        Manufacturer(id = 0, name = newManufacturerName)
+                    } else null
 
-                        val material = if (isNewMaterial) {
-                            Material(
-                                id = 0,
-                                type = newMaterialType,
-                                density = newMaterialDensity.toDoubleOrNull() ?: 0.0,
-                                extrusionTemp = newMaterialExtrusionTemp.toIntOrNull(),
-                                bedTemp = newMaterialBedTemp.toIntOrNull(),
-                                notes = ""
-                            )
-                        } else null
-
-                        val roll = if (isNewRoll) {
-                            Roll(id = 0, name = newRollName, emptyWeight = newRollEmptyWeight, fullWeight = newRollWeightOriginal)
-                        } else null
-
-                        viewModel.saveFilament(
-                            manufacturer = selectedManufacturer,
-                            material = selectedMaterial,
-                            roll = selectedRoll,
-                            color = color,
-                            colorHex = selectedColor.toHex(),
-                            isNewManufacturer = isNewManufacturer,
-                            newManufacturer = manufacturer,
-                            isNewMaterial = isNewMaterial,
-                            newMaterial = material,
-                            newRoll = roll,
-                            isNewRoll = isNewRoll,
-                            orderLink = orderLink
+                    val material = if (isNewMaterial) {
+                        Material(
+                            id = 0,
+                            type = newMaterialType,
+                            density = newMaterialDensity.toDoubleOrNull() ?: 0.0,
+                            extrusionTemp = newMaterialExtrusionTemp.toIntOrNull(),
+                            bedTemp = newMaterialBedTemp.toIntOrNull(),
+                            notes = ""
                         )
+                    } else null
 
-                        navController.navigate("Filament")
-                    }
+                    val roll = if (isNewRoll) {
+                        Roll(
+                            id = 0,
+                            name = newRollName,
+                            emptyWeight = newRollEmptyWeight,
+                            fullWeight = newRollWeightOriginal
+                        )
+                    } else null
+
+                    viewModel.saveFilament(
+                        manufacturer = selectedManufacturer,
+                        material = selectedMaterial,
+                        roll = selectedRoll,
+                        color = color,
+                        colorHex = selectedColor.toHex(),
+                        isNewManufacturer = isNewManufacturer,
+                        newManufacturer = manufacturer,
+                        isNewMaterial = isNewMaterial,
+                        newMaterial = material,
+                        newRoll = roll,
+                        isNewRoll = isNewRoll,
+                        orderLink = orderLink
+                    )
+
+                    navController.navigate("Filament")
                 }
-            ) {
+            }) {
                 Text("Speichern")
             }
         }
     }
 
     if (showValidationDialog) {
-        AlertDialog(
-            onDismissRequest = { showValidationDialog = false },
-            confirmButton = {
-                Button(onClick = { showValidationDialog = false }) {
-                    Text("OK")
-                }
-            },
-            title = { Text("Fehlende Angaben") },
-            text = {
-                Column {
-                    Text("Bitte folgende Felder ausfüllen:")
-                    missingFields.forEach { field ->
-                        Text("- $field")
-                    }
+        AlertDialog(onDismissRequest = { showValidationDialog = false }, confirmButton = {
+            Button(onClick = { showValidationDialog = false }) {
+                Text("OK")
+            }
+        }, title = { Text("Fehlende Angaben") }, text = {
+            Column {
+                Text("Bitte folgende Felder ausfüllen:")
+                missingFields.forEach { field ->
+                    Text("- $field")
                 }
             }
-        )
+        })
     }
 }
 
@@ -384,17 +366,14 @@ fun CustomTextField(
     placeholder: String,
     modifier: Modifier = Modifier
 ) {
-    OutlinedTextField(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(Color(0xFF454545)),
+    OutlinedTextField(modifier = modifier
+        .fillMaxWidth()
+        .background(Color(0xFF454545)),
         colors = TextFieldDefaults.colors(
-            focusedIndicatorColor = Color(0xFF555555),
-            unfocusedIndicatorColor = Color(0xFF999999)
+            focusedIndicatorColor = Color(0xFF555555), unfocusedIndicatorColor = Color(0xFF999999)
         ),
         value = value,
         onValueChange = onValueChange,
-        placeholder = { Text(placeholder) }
-    )
+        placeholder = { Text(placeholder) })
 }
 
