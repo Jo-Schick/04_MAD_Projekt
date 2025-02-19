@@ -35,7 +35,6 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
-import de.hsos.prog3.filamentmanagement.data.local.entity.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -103,7 +102,6 @@ fun NavigationGraph(navController: NavHostController) {
         composable("Manufacturer") { ManufacturerScreen() }
         composable("Material") { MaterialScreen() }
         composable("Roll") { RollGridScreen(navController) }
-        composable("User") { UserScreen() }
         composable("FilamentDetail/{filamentId}") { backStackEntry ->
             val filamentId = backStackEntry.arguments?.getString("filamentId") ?: "Unknown"
             FilamentDetailScreen(navController, filamentId)
@@ -116,17 +114,12 @@ data class TabItem(val label: String, val icon: ImageVector)
 
 suspend fun insertDummyData(db: AppDatabase) {
     withContext(Dispatchers.IO) {
-        val userDao = db.userDao()
         val manufacturerDao = db.manufacturerDao()
         val materialDao = db.materialDao()
         val filamentDao = db.filamentDao()
         val rollDao = db.rollDao()
 
         db.clearAllTables()
-
-        userDao.insertUser(
-            User(id = 1, username = "TestUser", email = "testuser@example.com", firstName = "Jonas", lastName = "Schick")
-        )
 
         manufacturerDao.insertManufacturer(Manufacturer(1, "Prusament"))
         manufacturerDao.insertManufacturer(Manufacturer(2, "eSun"))

@@ -8,15 +8,13 @@ import de.hsos.prog3.filamentmanagement.data.local.dao.FilamentDao
 import de.hsos.prog3.filamentmanagement.data.local.dao.ManufacturerDao
 import de.hsos.prog3.filamentmanagement.data.local.dao.MaterialDao
 import de.hsos.prog3.filamentmanagement.data.local.dao.RollDao
-import de.hsos.prog3.filamentmanagement.data.local.dao.UserDao
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
-import de.hsos.prog3.filamentmanagement.data.local.entity.User
 
 @Database(
-    entities = [User::class, Manufacturer::class, Material::class, Roll::class, Filament::class],
+    entities = [Manufacturer::class, Material::class, Roll::class, Filament::class],
     version = 7,
     exportSchema = false
 )
@@ -25,7 +23,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun materialDao(): MaterialDao
     abstract fun filamentDao(): FilamentDao
     abstract fun rollDao(): RollDao
-    abstract fun userDao(): UserDao
 
     companion object {
         @Volatile
