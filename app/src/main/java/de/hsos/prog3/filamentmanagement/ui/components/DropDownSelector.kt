@@ -31,7 +31,7 @@ fun DropdownSelector(
             modifier = Modifier
                 .menuAnchor()
                 .clip(RoundedCornerShape(15.dp))
-                .background(Color(0xFF343434))
+                .background(Color(0x00343434))
                 .fillMaxWidth(),
             colors = TextFieldDefaults.colors(
                 focusedIndicatorColor = Color.Transparent,

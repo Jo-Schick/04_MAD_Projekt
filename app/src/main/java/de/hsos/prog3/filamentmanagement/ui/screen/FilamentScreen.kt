@@ -106,17 +106,15 @@ fun FilamentGridScreen(navController: NavHostController, filamentViewModel: Fila
 @Composable
 fun FilamentCard(navController: NavHostController, filament: Filament) {
     val rollViewModel: RollViewModel = viewModel()
-    val roll by rollViewModel.getRollByFilamentId(filament.id).observeAsState(initial = null)
+    val roll by rollViewModel.getRollById(filament.rollId).observeAsState()
 
     val manufacturerViewModel: ManufacturerViewModel = viewModel()
-    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId)
-        .observeAsState(initial = null)
+    val manufacturer by manufacturerViewModel.getManufacturersById(filament.manufacturerId).observeAsState()
 
     val materialViewModel: MaterialViewModel = viewModel()
-    val material by materialViewModel.getMaterial(filament.materialId)
-        .observeAsState(initial = null)
+    val material by materialViewModel.getMaterial(filament.materialId).observeAsState()
 
-    val weightRemaining = (roll?.weightRemaining?.toFloat() ?: 1f) / (roll?.weightOriginal?.toFloat() ?: 1f)
+    val weightRemaining = filament.weightRemaining.toFloat() / (roll?.fullWeight?.toFloat() ?: 1f)
 
 
     OutlinedCard(

@@ -36,4 +36,16 @@ class FilamentViewModel(application: Application) : AndroidViewModel(application
             repository.updateOrderLink(id, link)
         }
     }
+
+    fun updateRemainingWeight(id: Int, newRemainingWeight: Int) {
+        viewModelScope.launch {
+            repository.updateRemainingWeight(id, newRemainingWeight)
+        }
+    }
+
+    fun deleteFilamentById(id: Int) {
+        viewModelScope.launch {
+            repository.deleteFilamentById(id)
+        }
+    }
 }
