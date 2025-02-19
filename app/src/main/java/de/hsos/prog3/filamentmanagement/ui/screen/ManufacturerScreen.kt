@@ -87,8 +87,6 @@ fun ManufacturerScreen(
 
 @Composable
 private fun ManufacturerCard(navController: NavHostController, manufacturer: Manufacturer) {
-
-
     OutlinedCard(
         onClick = { navController.navigate("ManufacturerDetail/${manufacturer.id}") },
         modifier = Modifier

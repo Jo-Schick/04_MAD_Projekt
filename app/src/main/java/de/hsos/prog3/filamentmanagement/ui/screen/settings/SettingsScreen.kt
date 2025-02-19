@@ -86,7 +86,7 @@ fun SettingItem(title: String, onClick: () -> Unit) {
         Text(
             text = title,
             color = Color.White,
-            style = MaterialTheme.typography.bodyMedium
+            style = MaterialTheme.typography.bodyLarge
         )
         Icon(
             imageVector = Icons.AutoMirrored.Filled.ArrowForward,
