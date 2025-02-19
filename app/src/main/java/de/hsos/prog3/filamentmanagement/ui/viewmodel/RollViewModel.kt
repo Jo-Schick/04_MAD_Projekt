@@ -30,4 +30,22 @@ class RollViewModel(application: Application) : AndroidViewModel(application) {
     fun getRollById(id: Int): LiveData<Roll> {
         return repository.getRollById(id)
     }
+
+    fun updateName(id: Int, name: String) {
+        viewModelScope.launch {
+            repository.updateName(id, name)
+        }
+    }
+
+    fun updateEmptyWeight(id: Int, emptyWeight: Int) {
+        viewModelScope.launch {
+            repository.updateEmptyWeight(id, emptyWeight)
+        }
+    }
+
+    fun updateFullWeight(id: Int, fullWeight: Int) {
+        viewModelScope.launch {
+            repository.updateFullWeight(id, fullWeight)
+        }
+    }
 }

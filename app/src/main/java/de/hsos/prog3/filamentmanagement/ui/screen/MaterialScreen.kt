@@ -2,7 +2,16 @@ package de.hsos.prog3.filamentmanagement.ui.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -11,7 +20,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -20,10 +30,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
-import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.ui.theme.FrameColor
-import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
 
 @Composable
@@ -53,7 +61,7 @@ fun MaterialScreen(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "Hersteller",
-                style = MaterialTheme.typography.displayLarge,
+                style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )
         }
@@ -79,8 +87,6 @@ fun MaterialScreen(
 
 @Composable
 private fun MaterialCard(navController: NavHostController, material: Material) {
-
-
     OutlinedCard(
         onClick = { navController.navigate("MaterialDetail/${material.id}") },
         modifier = Modifier

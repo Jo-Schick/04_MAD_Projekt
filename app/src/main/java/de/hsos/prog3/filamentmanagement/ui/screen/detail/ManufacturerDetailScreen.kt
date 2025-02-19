@@ -1,4 +1,4 @@
-package de.hsos.prog3.filamentmanagement.ui.screen
+package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -37,7 +37,7 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 
 @Composable
-fun RollDetailScreen(
+fun ManufacturerDetailScreen(
     navController: NavHostController,
     manufacturerId: String,
     manufacturerViewModel: ManufacturerViewModel = viewModel()
@@ -45,11 +45,11 @@ fun RollDetailScreen(
     val manufacturerIdInt: Int = manufacturerId.toInt()
     val manufacturer by manufacturerViewModel.getManufacturersById(manufacturerIdInt)
         .observeAsState(initial = null)
-    RollDetail(manufacturer)
+    ManufacturerDetail(manufacturer)
 }
 
 @Composable
-private fun RollDetail(manufacturer: Manufacturer?) {
+private fun ManufacturerDetail(manufacturer: Manufacturer?) {
     if (manufacturer == null) {
         Text("Hersteller nicht gefunden")
         return

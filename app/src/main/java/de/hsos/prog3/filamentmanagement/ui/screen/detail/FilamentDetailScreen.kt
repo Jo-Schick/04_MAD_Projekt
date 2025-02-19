@@ -1,4 +1,4 @@
-package de.hsos.prog3.filamentmanagement.ui.screen
+package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -39,6 +39,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
@@ -92,7 +93,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .padding(45.dp)
-            .clickable{ focusManager.clearFocus() }
+            .clickable { focusManager.clearFocus() }
     ) {
         Column(
             modifier = Modifier
@@ -102,7 +103,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         ) {
             Text(
                 text = manufacturer?.name ?: "Unknown Manufacturer",
-                style = MaterialTheme.typography.displayLarge,
+                style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )
             Spacer(modifier = Modifier.height(5.dp))
@@ -161,7 +162,12 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 withLink(
                     LinkAnnotation.Url(
                         filament.orderLink,
-                        TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
+                        TextLinkStyles(
+                            style = SpanStyle(
+                                color = MaterialTheme.colorScheme.primary,
+                                fontSize = 14.sp
+                            )
+                        )
                     )
                 ) {
                     append(filament.orderLink)

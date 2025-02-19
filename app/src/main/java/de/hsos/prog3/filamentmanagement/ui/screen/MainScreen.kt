@@ -17,6 +17,11 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
+import de.hsos.prog3.filamentmanagement.ui.screen.detail.FilamentDetailScreen
+import de.hsos.prog3.filamentmanagement.ui.screen.detail.ManufacturerDetailScreen
+import de.hsos.prog3.filamentmanagement.ui.screen.detail.MaterialDetailScreen
+import de.hsos.prog3.filamentmanagement.ui.screen.detail.RollDetailScreen
+import de.hsos.prog3.filamentmanagement.ui.screen.settings.SettingsScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

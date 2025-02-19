@@ -1,8 +1,6 @@
 package de.hsos.prog3.filamentmanagement.ui.screen
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,7 +18,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.MaterialTheme
@@ -31,15 +28,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.graphics.vector.PathParser
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -48,7 +38,6 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.ui.components.FilamentIcon
 import de.hsos.prog3.filamentmanagement.ui.components.VerticalStockBar
 import de.hsos.prog3.filamentmanagement.ui.theme.FrameColor
-import de.hsos.prog3.filamentmanagement.ui.theme.SecondaryColor
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
@@ -81,13 +70,9 @@ fun FilamentScreen(
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "Filament",
-                style = MaterialTheme.typography.displayLarge,
+                style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            Spacer(modifier = Modifier.width(8.dp))
-            Button(onClick = { navController.navigate("settings") }) {
-                Text("Edit")
-            }
         }
 
         LazyVerticalGrid(
@@ -107,7 +92,8 @@ fun FilamentScreen(
             }
         }
     }
-    FloatingButtonScreen(navController)
+    FloatingAddButtonScreen(navController)
+    FloatingEditButtonScreen(navController)
 }
 
 @Composable
@@ -171,11 +157,8 @@ private fun FilamentCard(navController: NavHostController, filament: Filament) {
     }
 }
 
-
-
-
 @Composable
-private fun FloatingButtonScreen(navController: NavHostController) {
+private fun FloatingAddButtonScreen(navController: NavHostController) {
     Box(modifier = Modifier.fillMaxSize()) {
         FloatingActionButton(
             onClick = { navController.navigate("addFilament") },
@@ -185,6 +168,23 @@ private fun FloatingButtonScreen(navController: NavHostController) {
         ) {
             Image(
                 painter = painterResource(id = R.drawable.add_button),
+                contentDescription = "Add",
+            )
+        }
+    }
+}
+
+@Composable
+private fun FloatingEditButtonScreen(navController: NavHostController) {
+    Box(modifier = Modifier.fillMaxSize()) {
+        FloatingActionButton(
+            onClick = { navController.navigate("settings") },
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(16.dp)
+        ) {
+            Image(
+                painter = painterResource(id = R.drawable.edit_button),
                 contentDescription = "Add",
             )
         }

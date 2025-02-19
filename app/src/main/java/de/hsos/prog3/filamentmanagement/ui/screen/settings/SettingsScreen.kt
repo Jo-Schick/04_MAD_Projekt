@@ -1,4 +1,4 @@
-package de.hsos.prog3.filamentmanagement.ui.screen
+package de.hsos.prog3.filamentmanagement.ui.screen.settings
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -52,7 +52,7 @@ fun SettingsScreen(navController: NavController) {
             Spacer(modifier = Modifier.width(8.dp))
             Text(
                 text = "Einstellungen",
-                style = MaterialTheme.typography.displayLarge,
+                style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )
         }

@@ -1,18 +1,18 @@
-package de.hsos.prog3.filamentmanagement.ui.screen
+package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -26,13 +26,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.hsos.prog3.filamentmanagement.R
@@ -60,31 +57,43 @@ private fun MaterialDetail(material: Material?) {
     val materialViewModel: MaterialViewModel = viewModel()
     val focusManager = LocalFocusManager.current
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(45.dp)
-            .clickable{ focusManager.clearFocus() }
+            .padding(5.dp)
+            .clickable { focusManager.clearFocus() }
     ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            Text(
+                text = material.type,
+                style = MaterialTheme.typography.displayMedium,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
+        }
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(8.dp)
+                .padding(10.dp)
+                .verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(25.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(buildAnnotatedString {
-                withLink(
-                    LinkAnnotation.Url(
-                        material.type,
-                        TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
-                    )
-                ) {
-                    append(material.type)
-                }
-            })
-            Spacer(modifier = Modifier.height(15.dp))
-            UpdateType(material, materialViewModel)
+            Column(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color(0xFF232323))
+                    .padding(15.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                UpdateType(material, materialViewModel)
+                UpdateDensity(material, materialViewModel)
+                UpdateExtrusionTemp(material, materialViewModel)
+                UpdateBedTemp(material, materialViewModel)
+            }
         }
     }
 }
@@ -94,7 +103,8 @@ private fun UpdateType(material: Material, materialViewModel: MaterialViewModel)
     var text by remember { mutableStateOf(material.type) }
 
     Row(
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
         TextField(value = text, onValueChange = { text = it }, label = {
             Text(
@@ -123,25 +133,31 @@ private fun UpdateDensity(material: Material, materialViewModel: MaterialViewMod
     var text by remember { mutableStateOf(material.density.toString()) }
 
     Row(
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
-        TextField(value = text, onValueChange = { text = it }, label = {
-            Text(
-                text = "Link aktualisieren", style = MaterialTheme.typography.labelLarge
-            )
-        }, modifier = Modifier.weight(1f)
+        TextField(
+            value = text,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() || it == '.' || it == ',' }) {
+                    text = input.replace(',', '.')  // Komma zu Punkt für Double-Werte
+                }
+            },
+            label = { Text("Dichte aktualisieren", style = MaterialTheme.typography.labelLarge) },
+            modifier = Modifier.weight(1f)
         )
 
         Spacer(modifier = Modifier.width(12.dp))
 
         Button(onClick = {
-            if (text.isNotEmpty()) {
-                material.id.let { materialViewModel.updateType(it, text) }
+            val newDensity = text.toDoubleOrNull()
+            if (newDensity != null) {
+                materialViewModel.updateDensity(material.id, newDensity)
             }
         }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
-                contentDescription = "Add",
+                contentDescription = "Bestätigen",
             )
         }
     }
@@ -149,28 +165,39 @@ private fun UpdateDensity(material: Material, materialViewModel: MaterialViewMod
 
 @Composable
 private fun UpdateExtrusionTemp(material: Material?, materialViewModel: MaterialViewModel) {
-    var text by remember { mutableStateOf("") }
+    var text by remember { mutableStateOf(material?.extrusionTemp?.toString() ?: "") }
 
     Row(
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
-        TextField(value = text, onValueChange = { text = it }, label = {
-            Text(
-                text = "Link aktualisieren", style = MaterialTheme.typography.labelLarge
-            )
-        }, modifier = Modifier.weight(1f)
+        TextField(
+            value = text,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() }) {
+                    text = input
+                }
+            },
+            label = {
+                Text(
+                    "Extrusion-Temp aktualisieren",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
+            modifier = Modifier.weight(1f)
         )
 
         Spacer(modifier = Modifier.width(12.dp))
 
         Button(onClick = {
-            if (text.isNotEmpty() && material != null) {
-                material.id.let { materialViewModel.updateType(it, text) }
+            val newTemp = text.toIntOrNull()
+            if (newTemp != null && material != null) {
+                materialViewModel.updateExtrusionTemp(material.id, newTemp)
             }
         }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
-                contentDescription = "Add",
+                contentDescription = "Bestätigen",
             )
         }
     }
@@ -178,28 +205,39 @@ private fun UpdateExtrusionTemp(material: Material?, materialViewModel: Material
 
 @Composable
 private fun UpdateBedTemp(material: Material?, materialViewModel: MaterialViewModel) {
-    var text by remember { mutableStateOf("") }
+    var text by remember { mutableStateOf(material?.bedTemp?.toString() ?: "") }
 
     Row(
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
     ) {
-        TextField(value = text, onValueChange = { text = it }, label = {
-            Text(
-                text = "Link aktualisieren", style = MaterialTheme.typography.labelLarge
-            )
-        }, modifier = Modifier.weight(1f)
+        TextField(
+            value = text,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() }) {
+                    text = input
+                }
+            },
+            label = {
+                Text(
+                    "Bett-Temp aktualisieren",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
+            modifier = Modifier.weight(1f)
         )
 
         Spacer(modifier = Modifier.width(12.dp))
 
         Button(onClick = {
-            if (text.isNotEmpty() && material != null) {
-                material.id.let { materialViewModel.updateType(it, text) }
+            val newTemp = text.toIntOrNull()
+            if (newTemp != null && material != null) {
+                materialViewModel.updateBedTemp(material.id, newTemp)
             }
         }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
-                contentDescription = "Add",
+                contentDescription = "Bestätigen",
             )
         }
     }

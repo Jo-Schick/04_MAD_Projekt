@@ -19,4 +19,16 @@ class RollRepository(private val rollDao: RollDao) {
     fun getRollById(id: Int): LiveData<Roll> {
         return rollDao.getRollById(id).asLiveData()
     }
+
+    suspend fun updateName(id: Int, name: String) {
+        rollDao.updateName(id, name)
+    }
+
+    suspend fun updateEmptyWeight(id: Int, emptyWeight: Int) {
+        rollDao.updateEmptyWeight(id, emptyWeight)
+    }
+
+    suspend fun updateFullWeight(id: Int, fullWeight: Int) {
+        rollDao.updateFullWeight(id, fullWeight)
+    }
 }

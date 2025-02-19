@@ -1,4 +1,4 @@
-package de.hsos.prog3.filamentmanagement.ui.screen
+package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -29,33 +30,34 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
-import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
-import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
+import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
+import de.hsos.prog3.filamentmanagement.ui.viewmodel.RollViewModel
 
 @Composable
-fun ManufacturerDetailScreen(
+fun RollDetailScreen(
     navController: NavHostController,
-    manufacturerId: String,
-    manufacturerViewModel: ManufacturerViewModel = viewModel()
+    rollId: String,
+    rollViewModel: RollViewModel = viewModel()
 ) {
-    val manufacturerIdInt: Int = manufacturerId.toInt()
-    val manufacturer by manufacturerViewModel.getManufacturersById(manufacturerIdInt)
+    val rollIdInt: Int = rollId.toInt()
+    val roll by rollViewModel.getRollById(rollIdInt)
         .observeAsState(initial = null)
-    ManufacturerDetail(manufacturer)
+    RollDetail(roll)
 }
 
 @Composable
-private fun ManufacturerDetail(manufacturer: Manufacturer?) {
-    if (manufacturer == null) {
+private fun RollDetail(roll: Roll?) {
+    if (roll == null) {
         Text("Hersteller nicht gefunden")
         return
     }
 
-    val manufacturerViewModel: ManufacturerViewModel = viewModel()
+    val rollViewModel: RollViewModel = viewModel()
     val focusManager = LocalFocusManager.current
 
     Column(
@@ -71,7 +73,7 @@ private fun ManufacturerDetail(manufacturer: Manufacturer?) {
         ) {
 
             Text(
-                text = manufacturer.name,
+                text = roll.name,
                 style = MaterialTheme.typography.displayMedium,
                 color = MaterialTheme.colorScheme.onPrimary
             )
@@ -90,16 +92,17 @@ private fun ManufacturerDetail(manufacturer: Manufacturer?) {
                     .padding(15.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                UpdateName(manufacturer, manufacturerViewModel)
+                UpdateName(roll, rollViewModel)
+                UpdateFullWeight(roll, rollViewModel)
+                UpdateEmptyWeight(roll, rollViewModel)
             }
         }
     }
 }
 
-
 @Composable
-private fun UpdateName(manufacturer: Manufacturer, manufacturerViewModel: ManufacturerViewModel) {
-    var text by remember { mutableStateOf(manufacturer.name) }
+private fun UpdateName(roll: Roll, rollViewModel: RollViewModel) {
+    var text by remember { mutableStateOf(roll.name) }
 
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
@@ -113,12 +116,94 @@ private fun UpdateName(manufacturer: Manufacturer, manufacturerViewModel: Manufa
         Spacer(Modifier.padding(10.dp))
         Button(onClick = {
             if (text.isNotEmpty()) {
-                manufacturer.id.let { manufacturerViewModel.updateName(it, text) }
+                roll.id.let { rollViewModel.updateName(it, text) }
             }
         }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
                 contentDescription = "Add",
+            )
+        }
+    }
+}
+
+@Composable
+private fun UpdateEmptyWeight(roll: Roll, rollViewModel: RollViewModel) {
+    var text by remember { mutableStateOf(roll.emptyWeight.toString()) }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        TextField(
+            value = text,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() }) {
+                    text = input
+                }
+            },
+            label = {
+                Text(
+                    text = "Leergewicht (g)",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.weight(1f)
+        )
+
+        Spacer(Modifier.padding(10.dp))
+
+        Button(onClick = {
+            val newWeight = text.toIntOrNull()
+            if (newWeight != null) {
+                roll.id.let { rollViewModel.updateEmptyWeight(it, newWeight) }
+            }
+        }) {
+            Image(
+                painter = painterResource(id = R.drawable.check_button),
+                contentDescription = "Bestätigen"
+            )
+        }
+    }
+}
+
+@Composable
+private fun UpdateFullWeight(roll: Roll, rollViewModel: RollViewModel) {
+    var text by remember { mutableStateOf(roll.fullWeight.toString()) }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.Center
+    ) {
+        TextField(
+            value = text,
+            onValueChange = { input ->
+                if (input.all { it.isDigit() }) {
+                    text = input
+                }
+            },
+            label = {
+                Text(
+                    text = "Originalgewicht (g)",
+                    style = MaterialTheme.typography.labelLarge
+                )
+            },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            modifier = Modifier.weight(1f)
+        )
+
+        Spacer(Modifier.padding(10.dp))
+
+        Button(onClick = {
+            val newWeight = text.toIntOrNull()
+            if (newWeight != null) {
+                roll.id.let { rollViewModel.updateFullWeight(it, newWeight) }
+            }
+        }) {
+            Image(
+                painter = painterResource(id = R.drawable.check_button),
+                contentDescription = "Bestätigen"
             )
         }
     }
