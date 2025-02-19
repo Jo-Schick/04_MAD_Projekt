@@ -23,4 +23,8 @@ class FilamentRepository(private val filamentDao: FilamentDao) {
     suspend fun updateRemainingWeight(id: Int, newRemainingWeight: Int) {
         filamentDao.updateWeightRemaining(id, newRemainingWeight)
     }
+
+    suspend fun deleteFilamentById(id: Int) {
+        filamentDao.deleteFilamentById(id)
+    }
 }

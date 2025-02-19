@@ -42,4 +42,10 @@ class FilamentViewModel(application: Application) : AndroidViewModel(application
             repository.updateRemainingWeight(id, newRemainingWeight)
         }
     }
+
+    fun deleteFilamentById(id: Int) {
+        viewModelScope.launch {
+            repository.deleteFilamentById(id)
+        }
+    }
 }

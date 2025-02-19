@@ -25,4 +25,7 @@ interface FilamentDao {
 
     @Query("UPDATE filament_table SET weightRemaining = :newWeightRemaining WHERE id = :id")
     suspend fun updateWeightRemaining(id: Int, newWeightRemaining: Int)
+
+    @Query("DELETE FROM filament_table WHERE id = :id")
+    suspend fun deleteFilamentById(id: Int)
 }

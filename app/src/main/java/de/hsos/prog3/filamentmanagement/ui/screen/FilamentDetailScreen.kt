@@ -8,12 +8,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,7 +41,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import de.hsos.prog3.filamentmanagement.R
 import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
-import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.FilamentViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 import de.hsos.prog3.filamentmanagement.ui.viewmodel.MaterialViewModel
@@ -65,7 +66,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
     }
 
     val filamentViewModel: FilamentViewModel = viewModel()
-
+    var showDialog by remember { mutableStateOf(false) }
     val rollViewModel: RollViewModel = viewModel()
     val roll by rollViewModel.getRollById(filament.rollId).observeAsState(initial = null)
 
@@ -149,20 +150,42 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onPrimary
             )
-            Text(
-                buildAnnotatedString {
-                    withLink(
-                        LinkAnnotation.Url(
-                            filament.orderLink,
-                            TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
-                        )
-                    ) {
-                        append(filament.orderLink)
-                    }
+            Text(buildAnnotatedString {
+                withLink(
+                    LinkAnnotation.Url(
+                        filament.orderLink,
+                        TextLinkStyles(style = SpanStyle(color = MaterialTheme.colorScheme.primary))
+                    )
+                ) {
+                    append(filament.orderLink)
                 }
-            )
+            })
             Spacer(modifier = Modifier.height(15.dp))
             UpdateLinkScreen(filament, filamentViewModel)
+            Spacer(modifier = Modifier.height(15.dp))
+            Button(modifier = Modifier.fillMaxWidth(), onClick = {
+                showDialog = true
+            }) {
+                Text("Löschen")
+            }
+            if (showDialog) {
+                AlertDialog(onDismissRequest = {
+                    showDialog = false
+                }, // Schließt den Dialog beim Tippen außerhalb
+                    title = { Text("Filament löschen") },
+                    text = { Text("Bist du sicher, dass du dieses Filament löschen möchtest?") },
+                    confirmButton = {
+                        Button(onClick = {
+                            showDialog = false // Schließt den Dialog
+                            filamentViewModel.deleteFilamentById(filament.id) // Löscht das Filament
+                            navController.navigate("Filament") // Navigiert zurück
+                        }) { Text("Ja, löschen") }
+                    },
+                    dismissButton = {
+                        Button(onClick = { showDialog = false } // Schließt den Dialog
+                        ) { Text("Abbrechen") }
+                    })
+            }
         }
     }
 }
@@ -177,8 +200,7 @@ fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel)
 
 
     Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
     ) {
         TextField(
             value = inputWeight,
@@ -195,8 +217,7 @@ fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel)
             },
             label = {
                 Text(
-                    text = "Waagengewicht eingeben",
-                    style = MaterialTheme.typography.labelLarge
+                    text = "Waagengewicht eingeben", style = MaterialTheme.typography.labelLarge
                 )
             },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -205,13 +226,15 @@ fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel)
 
         Spacer(modifier = Modifier.width(12.dp))
 
-        Button(
-            onClick = {
-                if (calculatedWeight > 0 && filament != null) {
-                    filament.id.let { filamentViewModel.updateRemainingWeight(it, calculatedWeight) }
+        Button(onClick = {
+            if (calculatedWeight > 0 && filament != null) {
+                filament.id.let {
+                    filamentViewModel.updateRemainingWeight(
+                        it, calculatedWeight
+                    )
                 }
             }
-        ) {
+        }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
                 contentDescription = "Add",
@@ -225,31 +248,23 @@ fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentViewModel) 
     var text by remember { mutableStateOf("") }
 
     Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
     ) {
-        TextField(
-            value = text,
-            onValueChange = { text = it },
-            label = {
-                Text(
-                    text = "Link aktualisieren",
-                    style = MaterialTheme.typography.labelLarge
-                )
-            },
-            modifier = Modifier.weight(1f)
+        TextField(value = text, onValueChange = { text = it }, label = {
+            Text(
+                text = "Link aktualisieren", style = MaterialTheme.typography.labelLarge
+            )
+        }, modifier = Modifier.weight(1f)
         )
 
         Spacer(modifier = Modifier.width(12.dp))
         //Spacer(modifier = Modifier.weight(1f))
 
-        Button(
-            onClick = {
-                if (text.isNotEmpty() && filament != null) {
-                    filament.id.let { filamentViewModel.updateOrderLink(it, text) }
-                }
+        Button(onClick = {
+            if (text.isNotEmpty() && filament != null) {
+                filament.id.let { filamentViewModel.updateOrderLink(it, text) }
             }
-        ) {
+        }) {
             Image(
                 painter = painterResource(id = R.drawable.check_button),
                 contentDescription = "Add",
