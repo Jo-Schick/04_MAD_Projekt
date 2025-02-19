@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -92,11 +93,26 @@ fun AddFilamentScreen(navController: NavHostController) {
     // Bestelllink
     var orderLink by remember { mutableStateOf("") }
 
-    LaunchedEffect(manufacturers, materials) {
-        if (manufacturers.isNotEmpty() && selectedManufacturer == null) {
-            selectedManufacturer = manufacturers[0].toString()
+    var showValidationDialog by remember { mutableStateOf(false) }
+    var missingFields by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    fun validateInput(): Boolean {
+        val missing = mutableListOf<String>()
+
+        if (selectedManufacturer.isNullOrBlank() || (isNewManufacturer && newManufacturerName.isBlank())) missing.add("Hersteller")
+        if (selectedMaterial.isNullOrBlank() || (isNewMaterial && newMaterialType.isBlank())) missing.add("Material")
+        if (selectedRoll.isNullOrBlank() || (isNewRoll && newRollName.isBlank())) missing.add("Rolle")
+        if (color.isBlank()) missing.add("Farbe")
+
+        return if (missing.isEmpty()) {
+            true
+        } else {
+            missingFields = missing
+            showValidationDialog = true
+            false
         }
     }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -295,53 +311,68 @@ fun AddFilamentScreen(navController: NavHostController) {
 
             Button(
                 onClick = {
-                    val manufacturer = if (isNewManufacturer) {
-                        Manufacturer(
-                            id = 0,
-                            name = newManufacturerName
-                        )
-                    } else null
+                    if (validateInput()) {
+                        val manufacturer = if (isNewManufacturer) {
+                            Manufacturer(id = 0, name = newManufacturerName)
+                        } else null
 
-                    val material = if (isNewMaterial) {
-                        Material(
-                            id = 0,
-                            type = newMaterialType,
-                            density = newMaterialDensity.toDoubleOrNull() ?: 0.0,
-                            extrusionTemp = newMaterialExtrusionTemp.toIntOrNull(),
-                            bedTemp = newMaterialBedTemp.toIntOrNull(),
-                            notes = ""
-                        )
-                    } else null
+                        val material = if (isNewMaterial) {
+                            Material(
+                                id = 0,
+                                type = newMaterialType,
+                                density = newMaterialDensity.toDoubleOrNull() ?: 0.0,
+                                extrusionTemp = newMaterialExtrusionTemp.toIntOrNull(),
+                                bedTemp = newMaterialBedTemp.toIntOrNull(),
+                                notes = ""
+                            )
+                        } else null
 
-                    val roll = if (isNewRoll) {
-                        Roll(
-                            id = 0,
-                            name = newRollName,
-                            emptyWeight = newRollEmptyWeight,
-                            fullWeight = newRollWeightOriginal
-                        )
-                    } else null
+                        val roll = if (isNewRoll) {
+                            Roll(id = 0, name = newRollName, emptyWeight = newRollEmptyWeight, fullWeight = newRollWeightOriginal)
+                        } else null
 
-                    viewModel.saveFilament(
-                        manufacturer = selectedManufacturer,
-                        material = selectedMaterial,
-                        roll = selectedRoll,
-                        color = color,
-                        colorHex = selectedColor.toHex(),
-                        isNewManufacturer = isNewManufacturer,
-                        newManufacturer = manufacturer,
-                        isNewMaterial = isNewMaterial,
-                        newMaterial = material,
-                        newRoll = roll,
-                        isNewRoll = isNewRoll,
-                        orderLink = orderLink
-                    )
-                    navController.navigate("Filament")
+                        viewModel.saveFilament(
+                            manufacturer = selectedManufacturer,
+                            material = selectedMaterial,
+                            roll = selectedRoll,
+                            color = color,
+                            colorHex = selectedColor.toHex(),
+                            isNewManufacturer = isNewManufacturer,
+                            newManufacturer = manufacturer,
+                            isNewMaterial = isNewMaterial,
+                            newMaterial = material,
+                            newRoll = roll,
+                            isNewRoll = isNewRoll,
+                            orderLink = orderLink
+                        )
+
+                        navController.navigate("Filament")
+                    }
                 }
             ) {
                 Text("Speichern")
             }
         }
+    }
+
+    if (showValidationDialog) {
+        AlertDialog(
+            onDismissRequest = { showValidationDialog = false },
+            confirmButton = {
+                Button(onClick = { showValidationDialog = false }) {
+                    Text("OK")
+                }
+            },
+            title = { Text("Fehlende Angaben") },
+            text = {
+                Column {
+                    Text("Bitte folgende Felder ausfüllen:")
+                    missingFields.forEach { field ->
+                        Text("- $field")
+                    }
+                }
+            }
+        )
     }
 }
 
