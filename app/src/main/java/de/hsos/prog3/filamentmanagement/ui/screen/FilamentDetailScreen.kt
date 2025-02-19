@@ -24,12 +24,12 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
@@ -199,7 +199,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
 @Composable
 fun UpdateValueScreen(filament: Filament?, filamentViewModel: FilamentViewModel) {
     var inputWeight by remember { mutableStateOf("") }
-    var calculatedWeight by remember { mutableStateOf(0) }
+    var calculatedWeight by remember { mutableIntStateOf(0) }
 
     val rollViewModel: RollViewModel = viewModel()
     val roll by rollViewModel.getRollById(filament?.rollId ?: 0).observeAsState(initial = null)

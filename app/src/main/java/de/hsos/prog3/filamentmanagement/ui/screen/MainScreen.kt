@@ -37,7 +37,6 @@ import de.hsos.prog3.filamentmanagement.data.local.entity.Filament
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
 import de.hsos.prog3.filamentmanagement.data.local.entity.Roll
-import de.hsos.prog3.filamentmanagement.data.local.entity.User
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
