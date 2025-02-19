@@ -99,13 +99,11 @@ private fun MaterialCard(navController: NavHostController, material: Material) {
                 .fillMaxSize()
                 .padding(8.dp)
         ) {
-            material.let {
-                Text(
-                    text = material.type,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+            Text(
+                text = material.type,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
         }
     }
 }

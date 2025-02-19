@@ -86,7 +86,7 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         .observeAsState(initial = null)
 
     val weightRemaining =
-        (filament.weightRemaining.toFloat() ?: 1f) / (roll?.fullWeight?.toFloat() ?: 1f)
+        filament.weightRemaining.toFloat() / (roll?.fullWeight?.toFloat() ?: 1f)
 
     Box(
         modifier = Modifier

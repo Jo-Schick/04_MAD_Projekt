@@ -101,13 +101,11 @@ private fun ManufacturerCard(navController: NavHostController, manufacturer: Man
                 .fillMaxSize()
                 .padding(8.dp)
         ) {
-            manufacturer.let {
-                Text(
-                    text = manufacturer.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+            Text(
+                text = manufacturer.name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
         }
     }
 }

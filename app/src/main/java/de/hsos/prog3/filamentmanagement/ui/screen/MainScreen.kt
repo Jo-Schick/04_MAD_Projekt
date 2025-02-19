@@ -50,8 +50,7 @@ fun MainScreen() {
 
     val navController = rememberNavController()
 
-    Scaffold(
-    ) { innerPadding ->
+    Scaffold { innerPadding ->
         Box(
             modifier = Modifier
                 .padding(innerPadding)

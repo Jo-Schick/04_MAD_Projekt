@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
 import de.hsos.prog3.filamentmanagement.data.local.dao.ManufacturerDao
 import de.hsos.prog3.filamentmanagement.data.local.entity.Manufacturer
-import kotlinx.coroutines.flow.Flow
 
 class ManufacturerRepository(private val manufacturerDao: ManufacturerDao) {
     val allManufacturers: LiveData<List<Manufacturer>> = manufacturerDao.getAllManufacturers().asLiveData()

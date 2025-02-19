@@ -99,13 +99,11 @@ private fun RollCard(navController: NavHostController, roll: Roll) {
                 .fillMaxSize()
                 .padding(8.dp)
         ) {
-            roll.let {
-                Text(
-                    text = roll.name,
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onPrimary
-                )
-            }
+            Text(
+                text = roll.name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onPrimary
+            )
         }
     }
 }

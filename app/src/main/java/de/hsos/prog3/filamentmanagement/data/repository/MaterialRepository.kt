@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.asLiveData
 import de.hsos.prog3.filamentmanagement.data.local.dao.MaterialDao
 import de.hsos.prog3.filamentmanagement.data.local.entity.Material
-import kotlinx.coroutines.flow.Flow
 
 class MaterialRepository(private val materialDao: MaterialDao) {
     val allMaterials: LiveData<List<Material>> = materialDao.getAllMaterials().asLiveData()
