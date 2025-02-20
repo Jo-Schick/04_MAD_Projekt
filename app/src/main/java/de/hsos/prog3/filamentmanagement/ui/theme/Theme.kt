@@ -17,7 +17,6 @@ fun FilamentManagementTheme(content: @Composable () -> Unit) {
     }
 }
 
-
 private val DarkColorScheme = darkColorScheme(
     primary = PrimaryColor,
     secondary = SecondaryColor,
