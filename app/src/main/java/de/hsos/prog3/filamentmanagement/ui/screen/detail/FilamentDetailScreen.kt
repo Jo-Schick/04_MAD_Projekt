@@ -92,14 +92,13 @@ fun FilamentDetail(navController: NavHostController, filament: Filament?) {
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(45.dp)
             .clickable { focusManager.clearFocus() }
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(8.dp)
+                .padding(45.dp)
         ) {
             Text(
                 text = manufacturer?.name ?: "Unknown Manufacturer",
