@@ -1,0 +1,34 @@
+package de.hsos.mad.filamentmanagement.data.repository
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.asLiveData
+import de.hsos.mad.filamentmanagement.data.local.dao.MaterialDao
+import de.hsos.mad.filamentmanagement.data.local.entity.Material
+
+class MaterialRepository(private val materialDao: MaterialDao) {
+    val allMaterials: LiveData<List<Material>> = materialDao.getAllMaterials().asLiveData()
+
+    suspend fun addMaterial(material: Material) {
+        materialDao.insertMaterial(material)
+    }
+
+    fun getMaterialById(id: Int): LiveData<Material> {
+        return materialDao.getMaterialById(id).asLiveData()
+    }
+
+    fun getMaterialByType(type: String): LiveData<Material> {
+        return materialDao.getMaterialByType(type).asLiveData()
+    }
+
+    suspend fun updateType(id: Int, type: String) {
+        materialDao.updateType(id, type)
+    }
+
+    suspend fun updateExtrusionTemp(id: Int, extrusionTemp: Int) {
+        materialDao.updateExtrusionTemp(id, extrusionTemp)
+    }
+
+    suspend fun updateBedTemp(id: Int, bedTemp: Int) {
+        materialDao.updateBedTemp(id, bedTemp)
+    }
+}

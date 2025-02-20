@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "de.hsos.prog3.filamentmanagement"
+    namespace = "de.hsos.mad.filamentmanagement"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "de.hsos.prog3.filamentmanagement"
+        applicationId = "de.hsos.mad.filamentmanagement"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
