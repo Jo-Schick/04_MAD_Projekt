@@ -99,11 +99,11 @@ fun NavigationGraph(navController: NavHostController) {
         }
         composable("ManufacturerDetail/{manufacturerId}") { backStackEntry ->
             val manufacturerId = backStackEntry.arguments?.getString("manufacturerId") ?: "Unknown"
-            ManufacturerDetailScreen(navController, manufacturerId)
+            ManufacturerDetailScreen(manufacturerId)
         }
         composable("RollDetail/{rollId}") { backStackEntry ->
             val rollId = backStackEntry.arguments?.getString("rollId") ?: "Unknown"
-            RollDetailScreen(navController, rollId)
+            RollDetailScreen(rollId)
         }
         composable("MaterialDetail/{materialId}") { backStackEntry ->
             val materialId = backStackEntry.arguments?.getString("materialId") ?: "Unknown"
