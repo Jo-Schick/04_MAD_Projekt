@@ -1,5 +1,6 @@
 package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -27,8 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
@@ -38,7 +43,6 @@ import de.hsos.prog3.filamentmanagement.ui.viewmodel.ManufacturerViewModel
 
 @Composable
 fun ManufacturerDetailScreen(
-    navController: NavHostController,
     manufacturerId: String,
     manufacturerViewModel: ManufacturerViewModel = viewModel()
 ) {
@@ -100,6 +104,8 @@ private fun ManufacturerDetail(manufacturer: Manufacturer?) {
 @Composable
 private fun UpdateName(manufacturer: Manufacturer, manufacturerViewModel: ManufacturerViewModel) {
     var text by remember { mutableStateOf(manufacturer.name) }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
@@ -108,12 +114,21 @@ private fun UpdateName(manufacturer: Manufacturer, manufacturerViewModel: Manufa
             Text(
                 text = "Name", style = MaterialTheme.typography.labelLarge
             )
-        }, modifier = Modifier.weight(1f)
+        },
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                focusManager.clearFocus()
+            }),
+            modifier = Modifier.weight(1f)
         )
         Spacer(Modifier.padding(10.dp))
         Button(onClick = {
             if (text.isNotEmpty()) {
                 manufacturer.id.let { manufacturerViewModel.updateName(it, text) }
+                focusManager.clearFocus()
+                Toast.makeText(context, "Name gespeichert!", Toast.LENGTH_SHORT).show()
             }
         }) {
             Image(

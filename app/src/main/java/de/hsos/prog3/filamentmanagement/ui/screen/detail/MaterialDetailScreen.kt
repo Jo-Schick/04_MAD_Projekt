@@ -1,5 +1,6 @@
 package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,6 +14,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
@@ -28,8 +31,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import de.hsos.prog3.filamentmanagement.R
@@ -100,6 +106,8 @@ private fun MaterialDetail(material: Material?) {
 @Composable
 private fun UpdateType(material: Material, materialViewModel: MaterialViewModel) {
     var text by remember { mutableStateOf(material.type) }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -107,9 +115,16 @@ private fun UpdateType(material: Material, materialViewModel: MaterialViewModel)
     ) {
         TextField(value = text, onValueChange = { text = it }, label = {
             Text(
-                text = "Link aktualisieren", style = MaterialTheme.typography.labelLarge
+                text = "Typ", style = MaterialTheme.typography.labelLarge
             )
-        }, modifier = Modifier.weight(1f)
+        },
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                focusManager.clearFocus()
+            }),
+            modifier = Modifier.weight(1f)
         )
 
         Spacer(modifier = Modifier.width(12.dp))
@@ -117,6 +132,8 @@ private fun UpdateType(material: Material, materialViewModel: MaterialViewModel)
         Button(onClick = {
             if (text.isNotEmpty()) {
                 material.id.let { materialViewModel.updateType(it, text) }
+                focusManager.clearFocus()
+                Toast.makeText(context, "Typ gespeichert!", Toast.LENGTH_SHORT).show()
             }
         }) {
             Image(
@@ -130,6 +147,8 @@ private fun UpdateType(material: Material, materialViewModel: MaterialViewModel)
 @Composable
 private fun UpdateExtrusionTemp(material: Material?, materialViewModel: MaterialViewModel) {
     var text by remember { mutableStateOf(material?.extrusionTemp?.toString() ?: "") }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -144,10 +163,17 @@ private fun UpdateExtrusionTemp(material: Material?, materialViewModel: Material
             },
             label = {
                 Text(
-                    "Extrusion-Temp aktualisieren",
+                    "Extruder Temperatur",
                     style = MaterialTheme.typography.labelLarge
                 )
             },
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                focusManager.clearFocus()
+            }),
             modifier = Modifier.weight(1f)
         )
 
@@ -157,6 +183,9 @@ private fun UpdateExtrusionTemp(material: Material?, materialViewModel: Material
             val newTemp = text.toIntOrNull()
             if (newTemp != null && material != null) {
                 materialViewModel.updateExtrusionTemp(material.id, newTemp)
+                focusManager.clearFocus()
+                Toast.makeText(context, "Extruder Temperatur gespeichert!", Toast.LENGTH_SHORT)
+                    .show()
             }
         }) {
             Image(
@@ -170,6 +199,8 @@ private fun UpdateExtrusionTemp(material: Material?, materialViewModel: Material
 @Composable
 private fun UpdateBedTemp(material: Material?, materialViewModel: MaterialViewModel) {
     var text by remember { mutableStateOf(material?.bedTemp?.toString() ?: "") }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -184,10 +215,17 @@ private fun UpdateBedTemp(material: Material?, materialViewModel: MaterialViewMo
             },
             label = {
                 Text(
-                    "Bett-Temp aktualisieren",
+                    "Bett Temperatur",
                     style = MaterialTheme.typography.labelLarge
                 )
             },
+            keyboardOptions = KeyboardOptions(
+                keyboardType = KeyboardType.Number,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                focusManager.clearFocus()
+            }),
             modifier = Modifier.weight(1f)
         )
 
@@ -197,6 +235,8 @@ private fun UpdateBedTemp(material: Material?, materialViewModel: MaterialViewMo
             val newTemp = text.toIntOrNull()
             if (newTemp != null && material != null) {
                 materialViewModel.updateBedTemp(material.id, newTemp)
+                focusManager.clearFocus()
+                Toast.makeText(context, "Bett Temperatur gespeichert!", Toast.LENGTH_SHORT).show()
             }
         }) {
             Image(
@@ -204,5 +244,6 @@ private fun UpdateBedTemp(material: Material?, materialViewModel: MaterialViewMo
                 contentDescription = "Bestätigen",
             )
         }
+
     }
 }

@@ -306,6 +306,7 @@ private fun UpdateLinkScreen(filament: Filament?, filamentViewModel: FilamentVie
         Button(onClick = {
             if (text.isNotEmpty() && filament != null) {
                 filament.id.let { filamentViewModel.updateOrderLink(it, text) }
+                text = ""
             }
         }) {
             Image(

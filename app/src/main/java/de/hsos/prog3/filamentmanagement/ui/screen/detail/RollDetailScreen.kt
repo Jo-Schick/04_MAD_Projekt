@@ -1,5 +1,6 @@
 package de.hsos.prog3.filamentmanagement.ui.screen.detail
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -28,8 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -40,7 +44,6 @@ import de.hsos.prog3.filamentmanagement.ui.viewmodel.RollViewModel
 
 @Composable
 fun RollDetailScreen(
-    navController: NavHostController,
     rollId: String,
     rollViewModel: RollViewModel = viewModel()
 ) {
@@ -103,6 +106,8 @@ private fun RollDetail(roll: Roll?) {
 @Composable
 private fun UpdateName(roll: Roll, rollViewModel: RollViewModel) {
     var text by remember { mutableStateOf(roll.name) }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center
@@ -111,12 +116,21 @@ private fun UpdateName(roll: Roll, rollViewModel: RollViewModel) {
             Text(
                 text = "Name", style = MaterialTheme.typography.labelLarge
             )
-        }, modifier = Modifier.weight(1f)
+        },
+            keyboardOptions = KeyboardOptions(
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(onDone = {
+                focusManager.clearFocus()
+            }),
+            modifier = Modifier.weight(1f)
         )
         Spacer(Modifier.padding(10.dp))
         Button(onClick = {
             if (text.isNotEmpty()) {
                 roll.id.let { rollViewModel.updateName(it, text) }
+                focusManager.clearFocus()
+                Toast.makeText(context, "Name gespeichert!", Toast.LENGTH_SHORT).show()
             }
         }) {
             Image(
@@ -130,6 +144,8 @@ private fun UpdateName(roll: Roll, rollViewModel: RollViewModel) {
 @Composable
 private fun UpdateEmptyWeight(roll: Roll, rollViewModel: RollViewModel) {
     var text by remember { mutableStateOf(roll.emptyWeight.toString()) }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -158,6 +174,8 @@ private fun UpdateEmptyWeight(roll: Roll, rollViewModel: RollViewModel) {
             val newWeight = text.toIntOrNull()
             if (newWeight != null) {
                 roll.id.let { rollViewModel.updateEmptyWeight(it, newWeight) }
+                focusManager.clearFocus()
+                Toast.makeText(context, "Leergewicht gespeichert!", Toast.LENGTH_SHORT).show()
             }
         }) {
             Image(
@@ -171,6 +189,8 @@ private fun UpdateEmptyWeight(roll: Roll, rollViewModel: RollViewModel) {
 @Composable
 private fun UpdateFullWeight(roll: Roll, rollViewModel: RollViewModel) {
     var text by remember { mutableStateOf(roll.fullWeight.toString()) }
+    val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -199,6 +219,8 @@ private fun UpdateFullWeight(roll: Roll, rollViewModel: RollViewModel) {
             val newWeight = text.toIntOrNull()
             if (newWeight != null) {
                 roll.id.let { rollViewModel.updateFullWeight(it, newWeight) }
+                focusManager.clearFocus()
+                Toast.makeText(context, "Originalgewicht gespeichert!", Toast.LENGTH_SHORT).show()
             }
         }) {
             Image(
