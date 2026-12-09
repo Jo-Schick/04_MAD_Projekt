@@ -1,15 +1,38 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+# --- Betriebssystem ---
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+._*
+Thumbs.db
+desktop.ini
+
+# --- IDEs / Editoren ---
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# --- Java ---
+*.class
+out/
+bin/
+*.jar
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/.mvn/wrapper/maven-wrapper.jar
+# Eclipse
+.classpath
+.project
+.settings/
+# BlueJ
+*.ctxt
+
+# --- Gradle / Android ---
+.gradle/
+build/
 local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.jks
+*.keystore
